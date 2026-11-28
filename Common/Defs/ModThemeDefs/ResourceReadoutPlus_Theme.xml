@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- Resource Readout+'s tab on UI Rethemed - Core's settings page; the readout reads these colors by key. -->
+  <!-- The readout reads these colors by key. -->
   <UIRethemed.Core.ModThemeDef>
     <defName>ResourceReadoutPlus_Theme</defName>
     <label>resource readout+</label>

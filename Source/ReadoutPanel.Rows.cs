@@ -4,7 +4,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-// One row: group and category headers, things, families and the pinned caption.
 public static partial class ReadoutPanel
 {
     private const float Indent = 10f;
@@ -63,7 +62,6 @@ public static partial class ReadoutPanel
     private const int HeaderSalt = 52611;
     private const int ThingSalt = 52612;
 
-    // Header backgrounds follow the panel's opacity setting.
     private static void DrawHeader(Row row, Rect rect)
     {
         float opacity = Opacity;

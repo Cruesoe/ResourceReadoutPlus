@@ -5,7 +5,7 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>Row tooltip text, built only when a tooltip shows.</summary>
+/// <summary>Built only when a tooltip shows.</summary>
 public static class ReadoutTips
 {
     private static readonly StringBuilder Text = new StringBuilder();

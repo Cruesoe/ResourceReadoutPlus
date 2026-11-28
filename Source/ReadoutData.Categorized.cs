@@ -4,7 +4,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-// The category tree, with rows the player moved between categories or to the top level.
 public static partial class ReadoutData
 {
     private const int MaxDepth = 64;

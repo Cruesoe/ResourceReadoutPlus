@@ -4,7 +4,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>Lists every row below its minimum stock on the current map.</summary>
 public class Alert_LowStock : Alert
 {
     private readonly StringBuilder text = new StringBuilder();

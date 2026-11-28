@@ -3,7 +3,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>One movable entry of a list while it is built: a thing, or a family of look-alike things.</summary>
 public sealed class ReadoutUnit
 {
     public string key = "";

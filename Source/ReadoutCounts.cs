@@ -4,7 +4,7 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>Counts as the readout shows them: the base game's stored count, or everything on the map for rows set to count all.</summary>
+/// <summary>The base game's stored count, or everything on the map for rows set to count all.</summary>
 public static class ReadoutCounts
 {
     // Bumped after every base-game count update, the only time stored counts change.
@@ -190,7 +190,6 @@ public static class ReadoutCounts
         }
     }
 
-    // Carried by colonists on the map or in their inventories.
     private static void TallyCarried(Map map, Dictionary<ThingDef, int> into)
     {
         List<Pawn> colonists = map.mapPawns.FreeColonistsSpawned;

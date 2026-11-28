@@ -7,7 +7,6 @@ using Verse.Sound;
 
 namespace ResourceReadoutPlus;
 
-// Clicks, right-click menus and dragging rows to a new place.
 public static partial class ReadoutPanel
 {
     private static Row? pressRow;
@@ -146,8 +145,6 @@ public static partial class ReadoutPanel
         }
     }
 
-    // ---- Dropping -----------------------------------------------------------------------
-
     private static void Drop(List<Row> rows, Row dragged, float y)
     {
         int slot = DropSlot(rows, y);
@@ -275,7 +272,6 @@ public static partial class ReadoutPanel
         return index > 0 ? siblings[index - 1] : null;
     }
 
-    // Moves a group out of its parent, placing it just below the parent.
     public static void Promote(GroupInfo group)
     {
         if (group.parent is GroupInfo parent)
@@ -284,7 +280,6 @@ public static partial class ReadoutPanel
         }
     }
 
-    // Moves a group to the end of the group above it.
     public static void Demote(GroupInfo group)
     {
         if (GroupAbove(group) is GroupInfo above)

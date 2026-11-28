@@ -4,7 +4,7 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>Clicking a thing's row jumps to its stacks one after another: stored stacks first, then the rest of the map for rows counting all.</summary>
+/// <summary>Stored stacks first, then the rest of the map for rows counting all.</summary>
 public static class ReadoutJump
 {
     // Session lifetime: only the last row clicked is remembered.

@@ -15,7 +15,6 @@ public static class Keys
     // Parent key for the categorized top level.
     public const string Top = "TOP";
 
-    // Drag lists that aren't a group or category.
     public const string PinnedList = "PIN";
     public const string SimpleList = "SIMPLE";
 
@@ -58,7 +57,6 @@ public static class Keys
         return key.StartsWith(Thing, StringComparison.Ordinal) ? DefDatabase<ThingDef>.GetNamedSilentFail(key.Substring(Thing.Length)) : null;
     }
 
-    // The category behind a "C:" or "F:" key.
     public static ThingCategoryDef? CategoryOf(string key)
     {
         if (key.StartsWith(Category, StringComparison.Ordinal))

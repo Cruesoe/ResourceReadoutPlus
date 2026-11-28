@@ -6,10 +6,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>
-/// Organizes the grouped readout away from the map: the group tree on the left (make, rename, nest, reorder, delete),
-/// and on the right the selected group's resources to drag into order or hide, every resource to search, or everything hidden to show again.
-/// </summary>
 [StaticConstructorOnStartup]
 public class Window_OrganizeResources : Window
 {
@@ -129,8 +125,6 @@ public class Window_OrganizeResources : Window
         Tree(left);
         List(right);
     }
-
-    // ---- The group tree -----------------------------------------------------------------
 
     private void Tree(Rect rect)
     {
@@ -261,8 +255,6 @@ public class Window_OrganizeResources : Window
         x += ToolSize + 4f;
         return CoreWidgets.IconButton(button, icon, Translations.Of(key), Translations.Tip(key), enabled: enabled);
     }
-
-    // ---- The right-hand list ------------------------------------------------------------
 
     private void List(Rect rect)
     {
@@ -428,8 +420,6 @@ public class Window_OrganizeResources : Window
         return row.xMax - 4f;
     }
 
-    // ---- Building the lists -------------------------------------------------------------
-
     private void Rebuild()
     {
         if (builtFor == Settings.version && builtView == selected && builtSearch == search)
@@ -496,7 +486,6 @@ public class Window_OrganizeResources : Window
         CountNotes(map);
     }
 
-    // Each unit's count beside its name in a group's list.
     private void CountNotes(Map? map)
     {
         notesFor = ReadoutCounts.Stamp;
@@ -549,8 +538,6 @@ public class Window_OrganizeResources : Window
 
         return countable;
     }
-
-    // ---- Helpers ------------------------------------------------------------------------
 
     private static void ToggleHidden(string key)
     {

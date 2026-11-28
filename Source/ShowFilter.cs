@@ -2,7 +2,7 @@ using System;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>What the readout's filter keeps; rows matching any chosen kind show.</summary>
+/// <summary>Rows matching any chosen kind show.</summary>
 [Flags]
 public enum ShowFilter
 {

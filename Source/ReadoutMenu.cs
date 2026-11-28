@@ -6,7 +6,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>The right-click menu on a readout row, in UI Rethemed's menu style.</summary>
 [StaticConstructorOnStartup]
 public static class ReadoutMenu
 {
@@ -433,8 +432,6 @@ public static class ReadoutMenu
         return new ChoiceItem { label = key.Translate(), icon = icon, action = action };
     }
 
-    // ---- Panel menu, from the title bar cog ------------------------------------------------
-
     public static void OpenPanel()
     {
         Find.WindowStack.Add(new ChoiceMenu("RRP_PanelMenu".Translate(), SettingsTex, () => Settings.showTitle
@@ -478,8 +475,6 @@ public static class ReadoutMenu
 
         return section;
     }
-
-    // ---- Filter menu, from the title bar --------------------------------------------------
 
     public static void OpenFilter()
     {

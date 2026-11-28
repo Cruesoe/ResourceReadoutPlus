@@ -4,7 +4,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>A resource's count over the last ten days on the current map, from the hourly trend samples.</summary>
 public class Window_ResourceHistory : ThemedPopup
 {
     private readonly ThingDef def;

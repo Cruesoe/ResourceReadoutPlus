@@ -27,7 +27,6 @@ public class ReadoutSettings : ModSettings
     // Raised when new default look-alike families are added, so existing players get them once.
     public const int CurrentFamilies = 2;
 
-    // Display
     public ReadoutMode mode = ReadoutMode.Grouped;
     public bool showNames = true;
     public float width = UsualWidth;
@@ -38,11 +37,9 @@ public class ReadoutSettings : ModSettings
     public bool showTitle = true;
     public float opacity = DefaultOpacity;
 
-    // Counting
     public bool countHiddenInTotals = true;
     public bool countCarried;
 
-    // Trends and minimum stock
     public bool trends = true;
     public int trendHours = UsualTrendHours;
     public bool lowStockAlert = true;
@@ -58,7 +55,6 @@ public class ReadoutSettings : ModSettings
     public int nearPercent = UsualNearPercent;
     public bool sortByChange;
 
-    // New and back-in-stock marks.
     public bool newMarks = true;
     public bool backInStock = true;
     public int newHours = UsualNewHours;
@@ -72,7 +68,6 @@ public class ReadoutSettings : ModSettings
     public Dictionary<string, string> groupOf = new Dictionary<string, string>();
     public Dictionary<string, string> parentOf = new Dictionary<string, string>();
 
-    // Groups
     public List<string> groupOrder = new List<string>();
     public List<CustomGroup> customGroups = new List<CustomGroup>();
     public Dictionary<string, string> groupLabels = new Dictionary<string, string>();

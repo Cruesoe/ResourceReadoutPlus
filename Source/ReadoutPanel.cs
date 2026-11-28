@@ -7,7 +7,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>Draws the readout in place of the base game's, as a foldable UI Rethemed side panel at the top left.</summary>
 [StaticConstructorOnStartup]
 public static partial class ReadoutPanel
 {
@@ -139,7 +138,6 @@ public static partial class ReadoutPanel
 
     private static readonly string[] ModeKeys = { "RRP_Mode_Grouped", "RRP_Mode_Simple", "RRP_Mode_Categorized" };
 
-    // A list's name in lower case, for use inside sentences.
     public static string ModeLabel(ReadoutMode mode)
     {
         return Translations.Of(ModeKeys[(int)mode]);
@@ -273,7 +271,6 @@ public static partial class ReadoutPanel
         return !hoverOpen;
     }
 
-    // A menu or dialog opened from the panel is showing.
     private static bool PanelWindowOpen()
     {
         WindowStack stack = Find.WindowStack;
@@ -313,7 +310,6 @@ public static partial class ReadoutPanel
         return Time.frameCount - drawnFrame <= 1 ? Mathf.Max(usual, Mathf.CeilToInt(drawnRight + MessageGap)) : usual;
     }
 
-    // The panel's background opacity, from the settings slider.
     public static float Opacity => Mathf.Clamp(Settings.opacity, ReadoutSettings.MinOpacity, 1f);
 
     private static void TitleTools(Rect titleBar, float right)
@@ -336,7 +332,6 @@ public static partial class ReadoutPanel
 
     public static bool Searching => searching;
 
-    // Opens the search field and focuses it, or closes it and clears the search.
     public static void ToggleSearch()
     {
         searching = !searching;

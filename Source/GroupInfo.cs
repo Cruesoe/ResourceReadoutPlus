@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>One group as the grouped mode shows it: a built-in group or one the player made.</summary>
 public sealed class GroupInfo
 {
     public string key = "";
