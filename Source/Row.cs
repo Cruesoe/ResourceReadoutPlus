@@ -5,7 +5,7 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>One drawn line of the readout, built when counts or settings change.</summary>
+/// <summary>Built when counts or settings change.</summary>
 public sealed class Row
 {
     public RowKind kind;

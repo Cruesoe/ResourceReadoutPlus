@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <!-- Panel -->
   <RRP_SettingsCategory>Resource Readout+</RRP_SettingsCategory>
   <RRP_Title>Resources</RRP_Title>
   <RRP_Empty>Nothing stored yet.</RRP_Empty>
@@ -15,7 +14,6 @@
   <RRP_MoveIntoItself>A category can't be moved inside itself.</RRP_MoveIntoItself>
   <RRP_NoneToJumpTo>No {0} to jump to.</RRP_NoneToJumpTo>
 
-  <!-- Filter -->
   <RRP_FilterTitle>Filter</RRP_FilterTitle>
   <RRP_FilterTip>Show only some resources: trending, falling, low stock or new. Set a key for switching the filter on and off in the game's keyboard settings.</RRP_FilterTip>
   <RRP_FilterTipKey>Show only some resources: trending, falling, low stock or new. Press {0} to switch the filter on and off.</RRP_FilterTipKey>
@@ -43,7 +41,6 @@
   <RRP_DaysShort>{0}d</RRP_DaysShort>
   <RRP_HoursShort>{0}h</RRP_HoursShort>
 
-  <!-- Groups -->
   <RRP_Group_Essentials>Essentials</RRP_Group_Essentials>
   <RRP_Group_Meat>Meat and fish</RRP_Group_Meat>
   <RRP_Group_Vegetables>Vegetables</RRP_Group_Vegetables>
@@ -68,7 +65,6 @@
   <RRP_Group_Waste>Waste</RRP_Group_Waste>
   <RRP_Group_Other>Other</RRP_Group_Other>
 
-  <!-- Tooltips -->
   <RRP_TipInStorage>In storage: {0}</RRP_TipInStorage>
   <RRP_TipOnMap>On the map: {0} (counting everything, not just storage)</RRP_TipOnMap>
   <RRP_TipOutsideStorage>Outside storage: {0}</RRP_TipOutsideStorage>
@@ -89,7 +85,6 @@
   <RRP_TipGroupHelp>Click to open or close. Drag to move it. Right-click for options.</RRP_TipGroupHelp>
   <RRP_TipMenuHelp>Right-click for options.</RRP_TipMenuHelp>
 
-  <!-- Right-click menu -->
   <RRP_Pin>Pin to the top</RRP_Pin>
   <RRP_Unpin>Unpin</RRP_Unpin>
   <RRP_SetMinimum>Set minimum stock...</RRP_SetMinimum>
@@ -129,7 +124,6 @@
   <RRP_DemoteGroup>Move into the group above</RRP_DemoteGroup>
   <RRP_MoveGroupIntoItself>A group can't be moved inside itself.</RRP_MoveGroupIntoItself>
 
-  <!-- Organizer -->
   <RRP_OrganizeTitle>Organize resources</RRP_OrganizeTitle>
   <RRP_OrganizeFailed>The organizer hit an error and was closed for this session. The log has the details.</RRP_OrganizeFailed>
   <RRP_OrganizeGroups>Groups</RRP_OrganizeGroups>
@@ -161,7 +155,6 @@
   <RRP_GroupDownTip>Moves the selected group below the one after it.</RRP_GroupDownTip>
   <RRP_DeleteGroupTip>Deletes a group you made. Its resources go back to their usual groups, and its subgroups move up a level.</RRP_DeleteGroupTip>
 
-  <!-- Dialogs -->
   <RRP_MinimumTitle>Minimum stock: {0}</RRP_MinimumTitle>
   <RRP_MinimumHint>Below this amount the row turns red and the low stock alert lists it.</RRP_MinimumHint>
   <RRP_MinimumSet>Set</RRP_MinimumSet>
@@ -170,12 +163,10 @@
   <RRP_HistoryTitle>{0}: history</RRP_HistoryTitle>
   <RRP_HistoryEmpty>Counts are recorded every hour. Check back later.</RRP_HistoryEmpty>
 
-  <!-- Alert -->
   <RRP_LowStockAlert>Low stock ({0})</RRP_LowStockAlert>
   <RRP_LowStockAlertDesc>These resources are below the minimum stock you set in the resource readout:</RRP_LowStockAlertDesc>
   <RRP_LowStockLine>{0}: {1} of {2}</RRP_LowStockLine>
 
-  <!-- Settings -->
   <RRP_SectionOrganize>Groups and hidden resources</RRP_SectionOrganize>
   <RRP_OrganizeHint>Make, rename and nest groups, reorder and hide resources, and show hidden ones again.</RRP_OrganizeHint>
   <RRP_ShowHiddenList>Hidden resources ({0})...</RRP_ShowHiddenList>

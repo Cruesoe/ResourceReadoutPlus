@@ -2,7 +2,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>A group the player made; items join it by drag or the right-click menu.</summary>
 public sealed class CustomGroup : IExposable
 {
     public string key = "";

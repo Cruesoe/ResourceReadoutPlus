@@ -6,7 +6,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-// The filter, sorting by change, new marks, run-out estimates and the defs behind a header's hover chart.
 public static partial class ReadoutData
 {
     // Run-out estimates show in the row only when they are this close.
@@ -91,7 +90,6 @@ public static partial class ReadoutData
         return matches;
     }
 
-    // A row key below or near its minimum, when the low stock filter is chosen.
     private static bool LowMatch(string key)
     {
         return Has(ShowFilter.Low) && (LowKeys.Contains(key) || NearKeys.Contains(key));
@@ -187,8 +185,6 @@ public static partial class ReadoutData
         return false;
     }
 
-    // ---- Sorting by change ----------------------------------------------------------------
-
     private static int UnitChange(ReadoutUnit unit)
     {
         if (unit.def != null)
@@ -257,15 +253,11 @@ public static partial class ReadoutData
         }
     }
 
-    // ---- Run-out estimates ------------------------------------------------------------------
-
     public static string RunOutShort(int ticks)
     {
         float days = ticks / (float)GenDate.TicksPerDay;
         return days >= 1f ? "RRP_DaysShort".Translate(days.ToString("0.#")) : "RRP_HoursShort".Translate(Mathf.Max(1, ticks / GenDate.TicksPerHour));
     }
-
-    // ---- Hover chart sources ------------------------------------------------------------------
 
     // The things a group's total is made of, for its hover chart; null when charts are off.
     private static List<ThingDef>? ChartDefsOf(GroupInfo group)

@@ -4,7 +4,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>Sets or clears the minimum stock for a row; below it the row turns red and the low-stock alert lists it.</summary>
 [StaticConstructorOnStartup]
 public class Dialog_MinimumStock : ThemedPopup
 {
@@ -86,7 +85,6 @@ public class Dialog_MinimumStock : ThemedPopup
         }
     }
 
-    // Only the digits of what was typed.
     private static string Digits(string text)
     {
         System.Text.StringBuilder digits = new System.Text.StringBuilder(text.Length);

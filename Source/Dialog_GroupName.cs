@@ -5,7 +5,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>Asks for a group's name, for a new group or a rename.</summary>
 [StaticConstructorOnStartup]
 public class Dialog_GroupName : ThemedPopup
 {

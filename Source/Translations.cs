@@ -3,7 +3,7 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>Translated text cached per language, so draw code doesn't build strings every frame. Lifetime: session, cleared when the language changes.</summary>
+/// <summary>Lifetime: session, cleared when the language changes.</summary>
 public static class Translations
 {
     private static readonly Dictionary<string, string> Plain = new Dictionary<string, string>();
@@ -38,7 +38,6 @@ public static class Translations
         return text;
     }
 
-    // The text with its first letter capitalized.
     public static string Capital(string key)
     {
         Check();

@@ -5,7 +5,7 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>Hourly counts of every resource on each player home map, saved with the game; drives trend arrows and the history window.</summary>
+/// <summary>Hourly counts of every resource on each player home map, saved with the game.</summary>
 public class ResourceTrends : TrendBook
 {
     private const string Series = "count";
@@ -111,7 +111,6 @@ public class ResourceTrends : TrendBook
             }
         }
 
-        // Records of maps that are gone are dropped.
         for (int i = mapIds.Count - 1; i >= 0; i--)
         {
             if (present.Contains(mapIds[i]))

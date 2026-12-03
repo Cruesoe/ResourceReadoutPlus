@@ -6,7 +6,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>A row's tooltip: its text and, from the hourly trend samples, a small chart of the last few days.</summary>
 public sealed class ResourceTipCard : ICardContent
 {
     private const float MinWidth = 240f;

@@ -7,10 +7,7 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>
-/// The readout's rows for the current map, rebuilt when counts, settings, trends, the map or the search change.
-/// Lifetime: game; cleared by Forget when a game is unloaded.
-/// </summary>
+/// <summary>Rebuilt when counts, settings, trends, the map or the search change. Lifetime: game; cleared by Forget when a game is unloaded.</summary>
 public static partial class ReadoutData
 {
     public static readonly List<Row> Rows = new List<Row>();
@@ -237,8 +234,6 @@ public static partial class ReadoutData
         }
     }
 
-    // ---- Totals and minimum stock -------------------------------------------------------
-
     private static int CountOf(ThingDef def)
     {
         return Counts.TryGetValue(def, out int count) ? count : 0;
@@ -269,7 +264,6 @@ public static partial class ReadoutData
         return total;
     }
 
-    // A group's total, its child groups included.
     private static int GroupTotal(GroupInfo group)
     {
         int total = 0;
@@ -344,8 +338,6 @@ public static partial class ReadoutData
 
         Low.SortBy(low => low.label);
     }
-
-    // ---- Units: things and look-alike families ------------------------------------------
 
     // Things and look-alike families in their saved order; pinned rows are left out unless asked for.
     public static List<ReadoutUnit> UnitsOf(List<ThingDef> defs, ReadoutMode mode, bool withPinned = false)
@@ -581,8 +573,6 @@ public static partial class ReadoutData
         return Settings.shortNumbers ? CoreWidgets.ShortAmount(count) : count.ToStringCached();
     }
 
-    // ---- Pinned, search, simple and grouped ---------------------------------------------
-
     private static void BuildPinned(Map map)
     {
         if (Settings.pinned.Count == 0)
@@ -724,7 +714,6 @@ public static partial class ReadoutData
         }
     }
 
-    // Adds a group's header, then (when open) its child groups and its own things.
     private static void AddGroup(Map map, GroupInfo group, string list)
     {
         if (Hidden.Contains(group.rowKey) || !GroupShown(group, 0))

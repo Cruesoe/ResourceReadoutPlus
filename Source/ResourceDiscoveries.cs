@@ -4,10 +4,7 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>
-/// Resources the colony has stored this game, and the new and back-in-stock marks on readout rows; saved with the game.
-/// Lifetime: game (one instance per game, found through Current).
-/// </summary>
+/// <summary>Saved with the game. Lifetime: game (one instance per game, found through Current).</summary>
 public class ResourceDiscoveries : GameComponent
 {
     public const int None = 0;
@@ -168,7 +165,6 @@ public class ResourceDiscoveries : GameComponent
         }
     }
 
-    // Drops marks past their time and the records of maps that are gone.
     private void Tidy()
     {
         int now = Find.TickManager.TicksGame;

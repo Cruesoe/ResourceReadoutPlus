@@ -6,7 +6,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>The mod settings page, as UI Rethemed settings cards in two columns.</summary>
 [StaticConstructorOnStartup]
 public static class SettingsPage
 {
@@ -238,7 +237,6 @@ public static class SettingsPage
         SettingsCards.Tick(listing, null, Theme.TextDim, Translations.Of(key), ref shown, Translations.Of(needs), false);
     }
 
-    // Draws a control greyed out and inert unless enabled.
     private static void Greyed(bool enabled, Action draw)
     {
         bool wasEnabled = GUI.enabled;

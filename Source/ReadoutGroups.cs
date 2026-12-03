@@ -5,10 +5,7 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>
-/// The grouped mode's groups, which nest: built-in groups found from item categories, names and drug types, plus the player's own.
-/// A thing joins the deepest group that claims it; players can move things, and move or nest any group.
-/// </summary>
+/// <summary>Built-in groups come from item categories, names and drug types; a thing joins the deepest group that claims it.</summary>
 public static class ReadoutGroups
 {
     public const string Other = "Other";
@@ -63,7 +60,6 @@ public static class ReadoutGroups
 
     private static ReadoutSettings Settings => ReadoutMod.Settings;
 
-    // Top-level groups in order.
     public static List<GroupInfo> TopLevel
     {
         get
@@ -250,8 +246,6 @@ public static class ReadoutGroups
         }
     }
 
-    // ---- Changes ------------------------------------------------------------------------
-
     public static string NewGroup(string label, string? parent = null)
     {
         string key = CustomPrefix + Settings.nextGroupId++;
@@ -357,8 +351,6 @@ public static class ReadoutGroups
 
         return null;
     }
-
-    // ---- Building the tree --------------------------------------------------------------
 
     private static void Ensure()
     {
