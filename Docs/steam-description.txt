@@ -32,3 +32,6 @@ Safe to add to an existing save. Removing it leaves harmless one-time errors abo
 
 [h2]Credits[/h2]
 Thanks to [b]Lazy Friday Studio[/b] for UI Rethemed and permission to build on it.
+
+[h2]Discord[/h2]
+Questions, bug reports and suggestions are welcome on [url=https://discord.gg/3Sfwq5C7np]Discord[/url].
