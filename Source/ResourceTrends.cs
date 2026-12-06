@@ -1,14 +1,17 @@
+using System;
 using System.Collections.Generic;
 using RimWorld;
-using UIRethemed.Core;
 using Verse;
 
 namespace ResourceReadoutPlus;
 
 /// <summary>Hourly counts of every resource on each player home map, saved with the game.</summary>
-public class ResourceTrends : TrendBook
+public class ResourceTrends : GameComponent
 {
     private const string Series = "count";
+
+    // Ten days of hourly samples.
+    private const int MostSamples = GenDate.HoursPerDay * 10;
 
     public static ResourceTrends? Current;
 
@@ -18,20 +21,18 @@ public class ResourceTrends : TrendBook
     // Per sample: count-all totals of the map being sampled.
     private static readonly Dictionary<ThingDef, int> Tallied = new Dictionary<ThingDef, int>();
 
+    private List<TrendRecord> records = new List<TrendRecord>();
+
     // Maps sampled so far, so a removed map's records can be dropped.
     private List<int> mapIds = new List<int>();
+
+    // Set when sampling threw; no more samples this session.
+    private bool failed;
 
     public ResourceTrends(Game game)
     {
         Current = this;
     }
-
-    protected override int SampleEvery => GenDate.TicksPerHour;
-
-    // Ten days of hourly samples.
-    protected override int MostSamples => GenDate.HoursPerDay * 10;
-
-    protected override string Owner => "Resource Readout+";
 
     public static string Id(Map map, ThingDef def)
     {
@@ -40,7 +41,20 @@ public class ResourceTrends : TrendBook
 
     public TrendSeries? SeriesFor(Map map, ThingDef def)
     {
-        return SeriesOf(Id(map, def), Series);
+        return RecordOf(Id(map, def))?.Series(Series);
+    }
+
+    private TrendRecord? RecordOf(string id)
+    {
+        for (int i = 0; i < records.Count; i++)
+        {
+            if (records[i].id == id)
+            {
+                return records[i];
+            }
+        }
+
+        return null;
     }
 
     // Change from the sample at the start of the window to now, and the ticks between them; false without enough history.
@@ -76,7 +90,38 @@ public class ResourceTrends : TrendBook
         return true;
     }
 
-    protected override void Sample(int now)
+    public override void FinalizeInit()
+    {
+        SafeSample();
+    }
+
+    public override void GameComponentTick()
+    {
+        if (Find.TickManager.TicksGame % GenDate.TicksPerHour == 0)
+        {
+            SafeSample();
+        }
+    }
+
+    private void SafeSample()
+    {
+        if (failed)
+        {
+            return;
+        }
+
+        try
+        {
+            Sample(Find.TickManager.TicksGame);
+        }
+        catch (Exception exception)
+        {
+            failed = true;
+            Log.Warning("[Resource Readout+] Stopped recording trends for this session.\n" + exception);
+        }
+    }
+
+    private void Sample(int now)
     {
         if (!ReadoutMod.Settings.trends)
         {
@@ -104,9 +149,10 @@ public class ResourceTrends : TrendBook
             {
                 int count = ReadoutCounts.CountFresh(map, def, Tallied);
                 string id = Id(map, def);
-                if (count > 0 || Known(id))
+                TrendRecord? record = RecordOf(id);
+                if (count > 0 || record != null)
                 {
-                    Add(id, Series, now, count);
+                    Add(record, id, now, count);
                 }
             }
         }
@@ -119,24 +165,41 @@ public class ResourceTrends : TrendBook
             }
 
             string prefix = mapIds[i] + "/";
-            foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
-            {
-                if (def.CountAsResource)
-                {
-                    Forget(prefix + def.defName);
-                }
-            }
-
+            records.RemoveAll(record => record.id.StartsWith(prefix, StringComparison.Ordinal));
             mapIds.RemoveAt(i);
         }
 
         Version++;
     }
 
+    private void Add(TrendRecord? record, string id, int tick, int value)
+    {
+        if (record == null)
+        {
+            record = new TrendRecord { id = id };
+            records.Add(record);
+        }
+
+        TrendSeries? series = record.Series(Series);
+        if (series == null)
+        {
+            series = new TrendSeries { name = Series };
+            record.series.Add(series);
+        }
+
+        if (tick > series.LastTick)
+        {
+            series.Add(tick, value);
+            series.Trim(MostSamples);
+        }
+    }
+
+    // Records keep the key and layout of earlier versions, so saves keep their history.
     public override void ExposeData()
     {
-        base.ExposeData();
+        Scribe_Collections.Look(ref records, "trends", LookMode.Deep);
         Scribe_Collections.Look(ref mapIds, "mapIds", LookMode.Value);
+        records ??= new List<TrendRecord>();
         mapIds ??= new List<int>();
     }
 }

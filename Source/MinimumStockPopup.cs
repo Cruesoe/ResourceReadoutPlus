@@ -1,11 +1,11 @@
-using UIRethemed.Core;
+using ResourceReadoutPlus.Ui;
 using UnityEngine;
 using Verse;
 
 namespace ResourceReadoutPlus;
 
 [StaticConstructorOnStartup]
-public class Dialog_MinimumStock : ThemedPopup
+public class MinimumStockPopup : Popup
 {
     private const float ButtonHeight = 32f;
     private const float FieldHeight = 30f;
@@ -13,57 +13,58 @@ public class Dialog_MinimumStock : ThemedPopup
     private const int MostDigits = 7;
     private const string Field = "RRP_Minimum";
 
-    private static readonly Texture2D MinimumTex = CoreWidgets.Icon("warning");
-    private static readonly Texture2D SetTex = CoreWidgets.Icon("check");
-    private static readonly Texture2D ClearTex = CoreWidgets.Icon("x");
+    private static readonly Texture2D MinimumTex = Icons.Get("warning");
+    private static readonly Texture2D SetTex = Icons.Get("check");
+    private static readonly Texture2D ClearTex = Icons.Get("x");
 
     private readonly string key;
     private readonly string title;
     private string buffer;
 
-    public Dialog_MinimumStock(string key, string label)
+    public MinimumStockPopup(string key, string label)
     {
         this.key = key;
         title = "RRP_MinimumTitle".Translate(label);
         int current = ReadoutMod.Settings.minimums.TryGetValue(key, out int saved) ? saved : 0;
         buffer = current > 0 ? current.ToString() : "";
-        AsDialog();
-        forcePause = false;
     }
 
-    public override Vector2 InitialSize => new Vector2(380f, 220f);
+    public override string Title => title;
 
-    protected override string Part => "Resource Readout+ minimum stock";
+    public override Texture? Icon => MinimumTex;
 
-    protected override void Contents(Rect inRect)
+    public override Vector2 Size => new Vector2(380f, 220f);
+
+    public override string Part => "Resource Readout+ minimum stock";
+
+    public override void Draw(Rect body)
     {
-        Rect body = TitleBar(inRect, MinimumTex, title, null, null);
         Rect hint = new Rect(body.x, body.y, body.width, HintHeight);
-        Theme.Label(hint, "RRP_MinimumHint".Translate(), TextAnchor.UpperLeft, Theme.TextDim);
+        Look.Label(hint, Translations.Of("RRP_MinimumHint"), TextAnchor.UpperLeft, Look.TextDim);
 
         Rect field = new Rect(body.x, hint.yMax + 4f, body.width, FieldHeight);
-        if (SearchField.TextBox(field, ref buffer, Field, "0", MostDigits))
+        if (Look.TextBox(field, ref buffer, Field, "0", MostDigits))
         {
             buffer = Digits(buffer);
         }
 
-        if (Event.current.type == EventType.Repaint && GUI.GetNameOfFocusedControl() != Field)
+        if (Event.current.type == EventType.Repaint && GUI.GetNameOfFocusedControl() != Field && window != null)
         {
-            UI.FocusControl(Field, this);
+            UI.FocusControl(Field, window);
         }
 
         bool enter = Event.current.type == EventType.KeyDown && (Event.current.keyCode == KeyCode.Return || Event.current.keyCode == KeyCode.KeypadEnter);
         float half = (body.width - 10f) / 2f;
         Rect clear = new Rect(body.x, body.yMax - ButtonHeight, half, ButtonHeight);
         Rect set = new Rect(clear.xMax + 10f, clear.y, half, ButtonHeight);
-        if (CoreWidgets.Button(clear, "RRP_MinimumClear".Translate(), ClearTex, enabled: ReadoutMod.Settings.minimums.ContainsKey(key), tip: "RRP_MinimumClearTip".Translate()))
+        if (Look.Button(clear, Translations.Of("RRP_MinimumClear"), ClearTex, enabled: ReadoutMod.Settings.minimums.ContainsKey(key), tip: Translations.Of("RRP_MinimumClearTip")))
         {
             ReadoutMod.Settings.minimums.Remove(key);
             ReadoutMod.Settings.Changed();
             Close();
         }
 
-        if (CoreWidgets.Button(set, "RRP_MinimumSet".Translate(), SetTex) || enter)
+        if (Look.Button(set, Translations.Of("RRP_MinimumSet"), SetTex) || enter)
         {
             int value = int.TryParse(buffer, out int typed) ? typed : 0;
             if (value > 0)

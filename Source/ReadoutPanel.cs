@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
-using UIRethemed.Core;
+using ResourceReadoutPlus.Ui;
 using UnityEngine;
 using Verse;
 
@@ -29,13 +29,13 @@ public static partial class ReadoutPanel
     private const float Gap = 4f;
     public const float RowHeight = 24f;
 
-    private static readonly Texture2D TitleTex = CoreWidgets.Icon("stack");
-    private static readonly Texture2D SearchTex = CoreWidgets.Icon("magnifying-glass");
-    private static readonly Texture2D FilterTex = CoreWidgets.Icon("funnel");
-    private static readonly Texture2D SettingsTex = CoreWidgets.Icon("gear-six");
-    private static readonly Texture2D GroupedTex = CoreWidgets.Icon("squares-four");
-    private static readonly Texture2D SimpleTex = CoreWidgets.Icon("list");
-    private static readonly Texture2D CategorizedTex = CoreWidgets.Icon("tree-structure");
+    private static readonly Texture2D TitleTex = Icons.Get("stack");
+    private static readonly Texture2D SearchTex = Icons.Get("magnifying-glass");
+    private static readonly Texture2D FilterTex = Icons.Get("funnel");
+    private static readonly Texture2D SettingsTex = Icons.Get("gear-six");
+    private static readonly Texture2D GroupedTex = Icons.Get("squares-four");
+    private static readonly Texture2D SimpleTex = Icons.Get("list");
+    private static readonly Texture2D CategorizedTex = Icons.Get("tree-structure");
 
     private static Vector2 scroll;
     private static bool searching;
@@ -93,27 +93,13 @@ public static partial class ReadoutPanel
             return true;
         }
 
-        if (Failsafe.Failed(Part))
+        if (Look.Failed(Part))
         {
             return false;
         }
 
         Text.Font = GameFont.Small;
-        Theme.BeginMod(ReadoutMod.Instance);
-        try
-        {
-            Failsafe.Run(Part, Draw);
-        }
-        finally
-        {
-            Theme.CloseScrolls();
-            Theme.Reset();
-            Theme.EndMod();
-            Text.Font = GameFont.Small;
-            Text.Anchor = TextAnchor.UpperLeft;
-            GUI.color = Color.white;
-        }
-
+        Look.Draw(Part, Draw);
         return true;
     }
 
@@ -185,15 +171,15 @@ public static partial class ReadoutPanel
         float most = UI.screenHeight - Top - BottomRoom;
         float openHeight = (titled ? TitleHeight : 0f) + Gap * 2f + (searching ? SearchHeight + Gap : 0f) + contentHeight;
         Rect openRect = new Rect(Left, Top, openWidth, Mathf.Min(openHeight, most));
-        Rect foldedRect = new Rect(Left, Top, SidePanel.FoldedWidth, FoldedHeight);
+        Rect foldedRect = new Rect(Left, Top, Look.FoldedPanelWidth, FoldedHeight);
         bool wasFolded = Settings.autoFold ? HoverFolded(openRect, foldedRect) : Settings.folded;
         panelRect = wasFolded ? foldedRect : openRect;
         drawnRight = panelRect.xMax;
         drawnFrame = Time.frameCount;
 
         bool folded = wasFolded;
-        float surface = CoreWidgets.SurfaceAlpha;
-        CoreWidgets.SurfaceAlpha = Opacity;
+        float surface = Look.SurfaceAlpha;
+        Look.SurfaceAlpha = Opacity;
         try
         {
             bool open;
@@ -202,7 +188,7 @@ public static partial class ReadoutPanel
             {
                 // The title icon only when the tools leave room for it; the folded strip always has it. The open panel has no title text, only the folded strip's tooltip names it.
                 Texture2D? icon = folded || openWidth - FoldRoom - ToolsWidth >= IconRoom ? TitleTex : null;
-                open = SidePanel.Begin(panelRect, folded ? title : null, icon, ref folded, SidePanel.Side.Left, out inner, out Rect titleBar, out float right, tools: ToolsWidth);
+                open = Look.SidePanel(panelRect, folded ? title : null, icon, ref folded, out inner, out Rect titleBar, out float right, ToolsWidth);
                 if (open)
                 {
                     TitleTools(titleBar, right);
@@ -210,7 +196,7 @@ public static partial class ReadoutPanel
             }
             else
             {
-                Rounded.Fill(panelRect, Faces.Fade(Theme.BGLight, Opacity));
+                Look.RoundedFill(panelRect, Look.Fade(Look.BGLight, Opacity));
                 inner = panelRect.ContractedBy(Gap);
                 open = true;
             }
@@ -227,7 +213,7 @@ public static partial class ReadoutPanel
         }
         finally
         {
-            CoreWidgets.SurfaceAlpha = surface;
+            Look.SurfaceAlpha = surface;
         }
 
         if (interactive)
@@ -239,7 +225,7 @@ public static partial class ReadoutPanel
                 ReadoutMenu.OpenPanel();
             }
 
-            CoreWidgets.TakeClicks(panelRect);
+            Look.TakeClicks(panelRect);
         }
     }
 
@@ -273,8 +259,7 @@ public static partial class ReadoutPanel
 
     private static bool PanelWindowOpen()
     {
-        WindowStack stack = Find.WindowStack;
-        return stack.IsOpen<ChoiceMenu>() || stack.IsOpen<Dialog_GroupName>() || stack.IsOpen<Dialog_MinimumStock>();
+        return Look.MenuOpen || Look.PopupOpen;
     }
 
     // The fold button or folded strip was clicked: saved when folding is manual, a temporary state when it follows the mouse.
@@ -314,17 +299,17 @@ public static partial class ReadoutPanel
 
     private static void TitleTools(Rect titleBar, float right)
     {
-        if (CoreWidgets.TitleTool(titleBar, ref right, SettingsTex, settingsTitle, settingsTip))
+        if (Look.TitleTool(titleBar, ref right, SettingsTex, settingsTitle, settingsTip))
         {
             ReadoutMenu.OpenPanel();
         }
 
-        if (CoreWidgets.TitleTool(titleBar, ref right, FilterTex, filterTitle, FilterTip(), on: Settings.Filtering))
+        if (Look.TitleTool(titleBar, ref right, FilterTex, filterTitle, FilterTip(), on: Settings.Filtering))
         {
             ReadoutMenu.OpenFilter();
         }
 
-        if (CoreWidgets.TitleTool(titleBar, ref right, SearchTex, searchHint, searchTip, on: searching))
+        if (Look.TitleTool(titleBar, ref right, SearchTex, searchHint, searchTip, on: searching))
         {
             ToggleSearch();
         }
@@ -341,7 +326,7 @@ public static partial class ReadoutPanel
         }
         else
         {
-            Failsafe.Later(() => GUI.FocusControl(SearchControl));
+            Look.Later(() => GUI.FocusControl(SearchControl));
         }
     }
 
@@ -384,23 +369,23 @@ public static partial class ReadoutPanel
         if (searching)
         {
             Rect line = new Rect(inner.x, inner.y, inner.width, SearchHeight);
-            SearchField.Draw(line, ref ReadoutData.search, SearchControl, searchHint);
+            Look.SearchField(line, ref ReadoutData.search, SearchControl, searchHint);
             body.yMin = line.yMax + Gap;
         }
 
         outRect = body;
         if (rows.Count == 0)
         {
-            CoreWidgets.Empty(body, Settings.Filtering ? filterEmpty : empty);
+            Look.Empty(body, Settings.Filtering ? filterEmpty : empty);
             return;
         }
 
         if (dragging)
         {
-            ListDrag.ScrollNearEdges(outRect, ref scroll, contentHeight);
+            ScrollNearEdges(outRect, ref scroll, contentHeight);
         }
 
-        Rect view = Theme.BeginScroll(outRect, ref scroll, contentHeight);
+        Rect view = Look.BeginScroll(outRect, ref scroll, contentHeight);
         try
         {
             float top = scroll.y - RowHeight;
@@ -425,7 +410,7 @@ public static partial class ReadoutPanel
         }
         finally
         {
-            Theme.EndScroll();
+            Look.EndScroll();
         }
     }
 }

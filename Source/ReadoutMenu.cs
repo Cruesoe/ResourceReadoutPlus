@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
-using UIRethemed.Core;
+using ResourceReadoutPlus.Ui;
 using UnityEngine;
 using Verse;
 
@@ -9,39 +9,39 @@ namespace ResourceReadoutPlus;
 [StaticConstructorOnStartup]
 public static class ReadoutMenu
 {
-    private static readonly Texture2D MenuTex = CoreWidgets.Icon("dots-three");
-    private static readonly Texture2D PinTex = CoreWidgets.Icon("push-pin");
-    private static readonly Texture2D MinimumTex = CoreWidgets.Icon("warning");
-    private static readonly Texture2D HistoryTex = CoreWidgets.Icon("chart-line-up");
-    private static readonly Texture2D CombineTex = CoreWidgets.Icon("stack");
-    private static readonly Texture2D GroupTex = CoreWidgets.Icon("folder");
-    private static readonly Texture2D ReturnTex = CoreWidgets.Icon("arrow-counter-clockwise");
-    private static readonly Texture2D HideTex = CoreWidgets.Icon("eye-slash");
-    private static readonly Texture2D ShowTex = CoreWidgets.Icon("eye");
-    private static readonly Texture2D RenameTex = CoreWidgets.Icon("pencil");
-    private static readonly Texture2D DeleteTex = CoreWidgets.Icon("trash");
-    private static readonly Texture2D NewTex = CoreWidgets.Icon("plus");
-    private static readonly Texture2D ResetTex = CoreWidgets.Icon("arrow-clockwise");
-    private static readonly Texture2D SettingsTex = CoreWidgets.Icon("gear-six");
-    private static readonly Texture2D OrganizeTex = CoreWidgets.Icon("list-checks");
-    private static readonly Texture2D TopTex = CoreWidgets.Icon("arrow-line-up");
-    private static readonly Texture2D PromoteTex = CoreWidgets.Icon("arrow-left");
-    private static readonly Texture2D DemoteTex = CoreWidgets.Icon("arrow-right");
-    private static readonly Texture2D FilterTex = CoreWidgets.Icon("funnel");
-    private static readonly Texture2D SearchTex = CoreWidgets.Icon("magnifying-glass");
-    private static readonly Texture2D SeenTex = CoreWidgets.Icon("check");
+    private static readonly Texture2D MenuTex = Icons.Get("dots-three");
+    private static readonly Texture2D PinTex = Icons.Get("push-pin");
+    private static readonly Texture2D MinimumTex = Icons.Get("warning");
+    private static readonly Texture2D HistoryTex = Icons.Get("chart-line-up");
+    private static readonly Texture2D CombineTex = Icons.Get("stack");
+    private static readonly Texture2D GroupTex = Icons.Get("folder");
+    private static readonly Texture2D ReturnTex = Icons.Get("arrow-counter-clockwise");
+    private static readonly Texture2D HideTex = Icons.Get("eye-slash");
+    private static readonly Texture2D ShowTex = Icons.Get("eye");
+    private static readonly Texture2D RenameTex = Icons.Get("pencil");
+    private static readonly Texture2D DeleteTex = Icons.Get("trash");
+    private static readonly Texture2D NewTex = Icons.Get("plus");
+    private static readonly Texture2D ResetTex = Icons.Get("arrow-clockwise");
+    private static readonly Texture2D SettingsTex = Icons.Get("gear-six");
+    private static readonly Texture2D OrganizeTex = Icons.Get("list-checks");
+    private static readonly Texture2D TopTex = Icons.Get("arrow-line-up");
+    private static readonly Texture2D PromoteTex = Icons.Get("arrow-left");
+    private static readonly Texture2D DemoteTex = Icons.Get("arrow-right");
+    private static readonly Texture2D FilterTex = Icons.Get("funnel");
+    private static readonly Texture2D SearchTex = Icons.Get("magnifying-glass");
+    private static readonly Texture2D SeenTex = Icons.Get("check");
 
     private static ReadoutSettings Settings => ReadoutMod.Settings;
 
     public static void Open(Row row)
     {
-        Find.WindowStack.Add(new ChoiceMenu(row.label, row.icon ?? MenuTex, () => Sections(row)));
+        Look.OpenMenu(row.label, row.icon ?? MenuTex, () => Sections(row));
     }
 
-    private static List<ChoiceSection> Sections(Row row)
+    private static List<MenuSection> Sections(Row row)
     {
-        List<ChoiceSection> sections = new List<ChoiceSection>();
-        ChoiceSection own = new ChoiceSection { title = row.label };
+        List<MenuSection> sections = new List<MenuSection>();
+        MenuSection own = new MenuSection { title = row.label };
         switch (row.kind)
         {
             case RowKind.Item:
@@ -71,7 +71,7 @@ public static class ReadoutMenu
         return sections;
     }
 
-    private static void ThingRows(Row row, ChoiceSection section)
+    private static void ThingRows(Row row, MenuSection section)
     {
         string unit = row.key;
         bool pinned = Settings.pinned.Contains(unit);
@@ -85,7 +85,7 @@ public static class ReadoutMenu
             Settings.Changed();
         }));
 
-        section.items.Add(Item("RRP_SetMinimum", MinimumTex, () => Find.WindowStack.Add(new Dialog_MinimumStock(row.key, row.label))));
+        section.items.Add(Item("RRP_SetMinimum", MinimumTex, () => Look.OpenPopup(new MinimumStockPopup(row.key, row.label))));
 
         if (row.kind == RowKind.Item && row.def != null && row.mark != ResourceDiscoveries.None)
         {
@@ -95,7 +95,7 @@ public static class ReadoutMenu
 
         if (row.kind == RowKind.Item && row.def != null)
         {
-            ChoiceItem history = Item("RRP_History", HistoryTex, () => Find.WindowStack.Add(new Window_ResourceHistory(row.def)));
+            MenuItem history = Item("RRP_History", HistoryTex, () => Look.OpenPopup(new ResourceHistoryPopup(row.def)));
             history.enabled = Settings.trends;
             history.tip = Settings.trends ? null : "RRP_HistoryOffTip".Translate();
             section.items.Add(history);
@@ -107,7 +107,7 @@ public static class ReadoutMenu
         if (family != null && (row.kind == RowKind.Family || Settings.mode != ReadoutMode.Categorized))
         {
             bool combined = Settings.families.Contains(family.defName);
-            ChoiceItem combine = Item(combined ? "RRP_Separate" : "RRP_Combine", CombineTex, () =>
+            MenuItem combine = Item(combined ? "RRP_Separate" : "RRP_Combine", CombineTex, () =>
             {
                 if (!Settings.families.Remove(family.defName))
                 {
@@ -133,12 +133,12 @@ public static class ReadoutMenu
         section.items.Add(Item("RRP_Hide", HideTex, () => Hide(row.key)));
     }
 
-    private static void GroupRows(Row row, ChoiceSection section)
+    private static void GroupRows(Row row, MenuSection section)
     {
         string group = Keys.GroupOf(row.key) ?? "";
         GroupInfo? info = ReadoutGroups.Find(group);
-        section.items.Add(Item("RRP_Rename", RenameTex, () => Find.WindowStack.Add(new Dialog_GroupName("RRP_RenameGroup".Translate(), info?.label ?? row.label, label => ReadoutGroups.Rename(group, label)))));
-        section.items.Add(Item("RRP_NewSubgroup", NewTex, () => Find.WindowStack.Add(new Dialog_GroupName("RRP_NewSubgroupTitle".Translate(info?.label ?? row.label), "", label => ReadoutGroups.NewGroup(label, group)))));
+        section.items.Add(Item("RRP_Rename", RenameTex, () => Look.OpenPopup(new GroupNamePopup("RRP_RenameGroup".Translate(), info?.label ?? row.label, label => ReadoutGroups.Rename(group, label)))));
+        section.items.Add(Item("RRP_NewSubgroup", NewTex, () => Look.OpenPopup(new GroupNamePopup("RRP_NewSubgroupTitle".Translate(info?.label ?? row.label), "", label => ReadoutGroups.NewGroup(label, group)))));
         if (info?.parent?.parent != null)
         {
             section.items.Add(Item("RRP_PromoteGroup", PromoteTex, () => ReadoutPanel.Promote(info)));
@@ -154,7 +154,7 @@ public static class ReadoutMenu
             section.items.Add(Item("RRP_DemoteGroup", DemoteTex, () => ReadoutPanel.Demote(info)));
         }
 
-        section.items.Add(Item("RRP_SetMinimum", MinimumTex, () => Find.WindowStack.Add(new Dialog_MinimumStock(row.key, row.label))));
+        section.items.Add(Item("RRP_SetMinimum", MinimumTex, () => Look.OpenPopup(new MinimumStockPopup(row.key, row.label))));
         CountAllItem(section, row.key, null);
         section.items.Add(Item("RRP_HideGroup", HideTex, () => Hide(row.key)));
         if (info != null && info.custom)
@@ -164,9 +164,9 @@ public static class ReadoutMenu
         }
     }
 
-    private static void CategoryRows(Row row, ChoiceSection section)
+    private static void CategoryRows(Row row, MenuSection section)
     {
-        section.items.Add(Item("RRP_SetMinimum", MinimumTex, () => Find.WindowStack.Add(new Dialog_MinimumStock(row.key, row.label))));
+        section.items.Add(Item("RRP_SetMinimum", MinimumTex, () => Look.OpenPopup(new MinimumStockPopup(row.key, row.label))));
         CountAllItem(section, row.key, null);
         if (IsMoved(row))
         {
@@ -177,11 +177,11 @@ public static class ReadoutMenu
     }
 
     // A tick for counting all on the map; greyed out when a category or group above it already does.
-    private static void CountAllItem(ChoiceSection section, string key, ThingDef? def)
+    private static void CountAllItem(MenuSection section, string key, ThingDef? def)
     {
         bool own = Settings.countAll.Contains(key);
         bool inherited = !own && def != null && ReadoutCounts.IsCountedAll(def);
-        ChoiceItem item = new ChoiceItem
+        MenuItem item = new MenuItem
         {
             label = "RRP_CountAll".Translate(),
             tick = true,
@@ -201,9 +201,9 @@ public static class ReadoutMenu
         section.items.Add(item);
     }
 
-    private static ChoiceSection ReadoutRows()
+    private static MenuSection ReadoutRows()
     {
-        ChoiceSection section = new ChoiceSection { title = "RRP_MenuReadout".Translate() };
+        MenuSection section = new MenuSection { title = "RRP_MenuReadout".Translate() };
         section.items.Add(Tick("RRP_ShowTitle", Settings.showTitle, () => Settings.showTitle = !Settings.showTitle));
         section.items.Add(Tick("RRP_AutoFold", Settings.autoFold, () => Settings.autoFold = !Settings.autoFold));
         section.items.Add(Tick("RRP_ShowNames", Settings.showNames, () => Settings.showNames = !Settings.showNames));
@@ -212,7 +212,7 @@ public static class ReadoutMenu
 
         if (Settings.mode == ReadoutMode.Grouped)
         {
-            section.items.Add(Item("RRP_NewGroup", NewTex, () => Find.WindowStack.Add(new Dialog_GroupName("RRP_NewGroupTitle".Translate(), "", label => ReadoutGroups.NewGroup(label)))));
+            section.items.Add(Item("RRP_NewGroup", NewTex, () => Look.OpenPopup(new GroupNamePopup("RRP_NewGroupTitle".Translate(), "", label => ReadoutGroups.NewGroup(label)))));
         }
 
         if (AnyMarks())
@@ -222,14 +222,14 @@ public static class ReadoutMenu
 
         if (Settings.hidden.Count > 0)
         {
-            ChoiceItem unhide = Item("RRP_Unhide", ShowTex, OpenUnhide);
+            MenuItem unhide = Item("RRP_Unhide", ShowTex, OpenUnhide);
             unhide.label = "RRP_Unhide".Translate(Settings.hidden.Count);
             section.items.Add(unhide);
         }
 
         if (HasOrder(Settings.mode))
         {
-            ChoiceItem reset = Item("RRP_ResetOrder", ResetTex, () => ResetOrder(Settings.mode));
+            MenuItem reset = Item("RRP_ResetOrder", ResetTex, () => ResetOrder(Settings.mode));
             reset.label = "RRP_ResetOrder".Translate(ReadoutPanel.ModeLabel(Settings.mode));
             section.items.Add(reset);
         }
@@ -272,9 +272,9 @@ public static class ReadoutMenu
     // A menu of every group, indented by nesting; groups inside "except" are left out.
     public static void OpenGroupPicker(string title, string current, string? except, System.Action<string> pick, System.Action<string>? makeNew)
     {
-        Find.WindowStack.Add(new ChoiceMenu(title, GroupTex, () =>
+        Look.OpenMenu(title, GroupTex, () =>
         {
-            ChoiceSection section = new ChoiceSection();
+            MenuSection section = new MenuSection();
             foreach (GroupInfo group in ReadoutGroups.All)
             {
                 if (except != null && ReadoutGroups.IsWithin(group.key, except))
@@ -283,7 +283,7 @@ public static class ReadoutMenu
                 }
 
                 string key = group.key;
-                section.items.Add(new ChoiceItem
+                section.items.Add(new MenuItem
                 {
                     label = new string(' ', group.depth * 4) + group.label,
                     icon = group.icon,
@@ -294,11 +294,11 @@ public static class ReadoutMenu
 
             if (makeNew != null)
             {
-                section.items.Add(Item("RRP_NewGroup", NewTex, () => Find.WindowStack.Add(new Dialog_GroupName("RRP_NewGroupTitle".Translate(), "", makeNew))));
+                section.items.Add(Item("RRP_NewGroup", NewTex, () => Look.OpenPopup(new GroupNamePopup("RRP_NewGroupTitle".Translate(), "", makeNew))));
             }
 
-            return new List<ChoiceSection> { section };
-        }));
+            return new List<MenuSection> { section };
+        });
     }
 
     public static void MoveToGroup(Row row, string group)
@@ -380,13 +380,13 @@ public static class ReadoutMenu
 
     private static void OpenUnhide()
     {
-        Find.WindowStack.Add(new ChoiceMenu("RRP_UnhideTitle".Translate(), ShowTex, () =>
+        Look.OpenMenu("RRP_UnhideTitle".Translate(), ShowTex, () =>
         {
-            ChoiceSection section = new ChoiceSection();
+            MenuSection section = new MenuSection();
             foreach (string key in Settings.hidden)
             {
                 string captured = key;
-                section.items.Add(new ChoiceItem
+                section.items.Add(new MenuItem
                 {
                     label = LabelOf(key),
                     action = () =>
@@ -403,8 +403,8 @@ public static class ReadoutMenu
                 Settings.hidden.Clear();
                 Settings.Changed();
             }));
-            return new List<ChoiceSection> { section };
-        }));
+            return new List<MenuSection> { section };
+        });
     }
 
     public static string LabelOf(string key)
@@ -427,27 +427,27 @@ public static class ReadoutMenu
         return key;
     }
 
-    private static ChoiceItem Item(string key, Texture icon, System.Action action)
+    private static MenuItem Item(string key, Texture icon, System.Action action)
     {
-        return new ChoiceItem { label = key.Translate(), icon = icon, action = action };
+        return new MenuItem { label = key.Translate(), icon = icon, action = action };
     }
 
     public static void OpenPanel()
     {
-        Find.WindowStack.Add(new ChoiceMenu("RRP_PanelMenu".Translate(), SettingsTex, () => Settings.showTitle
-            ? new List<ChoiceSection> { ModeRows(), ReadoutRows() }
-            : new List<ChoiceSection> { TitleRows(), ModeRows(), ReadoutRows() }));
+        Look.OpenMenu("RRP_PanelMenu".Translate(), SettingsTex, () => Settings.showTitle
+            ? new List<MenuSection> { ModeRows(), ReadoutRows() }
+            : new List<MenuSection> { TitleRows(), ModeRows(), ReadoutRows() });
     }
 
     // The title bar's search and filter buttons, for when the title bar is hidden.
-    private static ChoiceSection TitleRows()
+    private static MenuSection TitleRows()
     {
-        ChoiceSection section = new ChoiceSection { title = "RRP_MenuPanel".Translate() };
-        section.items.Add(new ChoiceItem { label = "RRP_SearchHint".Translate(), icon = SearchTex, tick = true, on = ReadoutPanel.Searching, tip = "RRP_SearchTip".Translate(), action = ReadoutPanel.ToggleSearch });
+        MenuSection section = new MenuSection { title = "RRP_MenuPanel".Translate() };
+        section.items.Add(new MenuItem { label = "RRP_SearchHint".Translate(), icon = SearchTex, tick = true, on = ReadoutPanel.Searching, tip = "RRP_SearchTip".Translate(), action = ReadoutPanel.ToggleSearch });
         section.items.Add(Item("RRP_FilterMenu", FilterTex, OpenFilter));
         if (!Settings.autoFold)
         {
-            section.items.Add(Item("RRP_FoldPanel", SidePanel.FoldLeftTex, () =>
+            section.items.Add(Item("RRP_FoldPanel", Look.FoldTex, () =>
             {
                 Settings.folded = true;
                 Settings.Changed();
@@ -457,13 +457,13 @@ public static class ReadoutMenu
         return section;
     }
 
-    private static ChoiceSection ModeRows()
+    private static MenuSection ModeRows()
     {
-        ChoiceSection section = new ChoiceSection { title = "RRP_Mode".Translate() };
+        MenuSection section = new MenuSection { title = "RRP_Mode".Translate() };
         foreach (ReadoutMode mode in System.Enum.GetValues(typeof(ReadoutMode)))
         {
             ReadoutMode captured = mode;
-            section.items.Add(new ChoiceItem
+            section.items.Add(new MenuItem
             {
                 label = ReadoutPanel.ModeTitle(mode),
                 icon = ReadoutPanel.ModeIcon(mode),
@@ -478,13 +478,13 @@ public static class ReadoutMenu
 
     public static void OpenFilter()
     {
-        Find.WindowStack.Add(new ChoiceMenu("RRP_FilterTitle".Translate(), FilterTex, FilterSections));
+        Look.OpenMenu("RRP_FilterTitle".Translate(), FilterTex, FilterSections);
     }
 
-    private static List<ChoiceSection> FilterSections()
+    private static List<MenuSection> FilterSections()
     {
-        ChoiceSection kinds = new ChoiceSection { title = "RRP_FilterShowOnly".Translate() };
-        ChoiceItem all = Item("RRP_FilterAll", ShowTex, () =>
+        MenuSection kinds = new MenuSection { title = "RRP_FilterShowOnly".Translate() };
+        MenuItem all = Item("RRP_FilterAll", ShowTex, () =>
         {
             Settings.filtering = false;
             Settings.Changed();
@@ -497,9 +497,9 @@ public static class ReadoutMenu
         kinds.items.Add(FilterTick(ShowFilter.Low, true, null));
         kinds.items.Add(FilterTick(ShowFilter.New, Settings.newMarks, "RRP_NeedsNewMarks"));
 
-        ChoiceSection options = new ChoiceSection { title = "RRP_FilterOptions".Translate() };
+        MenuSection options = new MenuSection { title = "RRP_FilterOptions".Translate() };
         options.items.Add(Tick("RRP_PinnedIgnoreFilter", Settings.pinnedIgnoreFilter, () => Settings.pinnedIgnoreFilter = !Settings.pinnedIgnoreFilter));
-        ChoiceItem sort = Tick("RRP_SortByChange", Settings.Sorting, () => Settings.sortByChange = !Settings.sortByChange);
+        MenuItem sort = Tick("RRP_SortByChange", Settings.Sorting, () => Settings.sortByChange = !Settings.sortByChange);
         if (!Settings.trends)
         {
             sort.enabled = false;
@@ -512,14 +512,14 @@ public static class ReadoutMenu
             options.items.Add(Item("RRP_MarkAllSeen", SeenTex, MarkAllSeen));
         }
 
-        return new List<ChoiceSection> { kinds, options };
+        return new List<MenuSection> { kinds, options };
     }
 
     // One filter kind; ticking it also switches the filter on.
-    private static ChoiceItem FilterTick(ShowFilter kind, bool available, string? needs)
+    private static MenuItem FilterTick(ShowFilter kind, bool available, string? needs)
     {
         string key = "RRP_Filter_" + kind;
-        return new ChoiceItem
+        return new MenuItem
         {
             label = key.Translate(),
             tick = true,
@@ -556,9 +556,9 @@ public static class ReadoutMenu
         }
     }
 
-    private static ChoiceItem Tick(string key, bool on, System.Action flip)
+    private static MenuItem Tick(string key, bool on, System.Action flip)
     {
-        return new ChoiceItem
+        return new MenuItem
         {
             label = key.Translate(),
             tick = true,

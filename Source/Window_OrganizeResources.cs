@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using UIRethemed.Core;
+using ResourceReadoutPlus.Ui;
 using UnityEngine;
 using Verse;
 
@@ -20,27 +20,27 @@ public class Window_OrganizeResources : Window
     private const string AllView = "*all";
     private const string HiddenView = "*hidden";
 
-    private static readonly Texture2D TitleTex = CoreWidgets.Icon("list-checks");
-    private static readonly Texture2D AllTex = CoreWidgets.Icon("list");
-    private static readonly Texture2D HiddenTex = CoreWidgets.Icon("eye-slash");
-    private static readonly Texture2D ShowTex = CoreWidgets.Icon("eye");
-    private static readonly Texture2D FolderTex = CoreWidgets.Icon("folder");
-    private static readonly Texture2D NewTex = CoreWidgets.Icon("plus");
-    private static readonly Texture2D SubTex = CoreWidgets.Icon("list-plus");
-    private static readonly Texture2D RenameTex = CoreWidgets.Icon("pencil");
-    private static readonly Texture2D MoveTex = CoreWidgets.Icon("arrows-out-cardinal");
-    private static readonly Texture2D PromoteTex = CoreWidgets.Icon("arrow-left");
-    private static readonly Texture2D DemoteTex = CoreWidgets.Icon("arrow-right");
-    private static readonly Texture2D UpTex = CoreWidgets.Icon("arrow-up");
-    private static readonly Texture2D DownTex = CoreWidgets.Icon("arrow-down");
-    private static readonly Texture2D DeleteTex = CoreWidgets.Icon("trash");
+    private static readonly Texture2D TitleTex = Icons.Get("list-checks");
+    private static readonly Texture2D AllTex = Icons.Get("list");
+    private static readonly Texture2D HiddenTex = Icons.Get("eye-slash");
+    private static readonly Texture2D ShowTex = Icons.Get("eye");
+    private static readonly Texture2D FolderTex = Icons.Get("folder");
+    private static readonly Texture2D NewTex = Icons.Get("plus");
+    private static readonly Texture2D SubTex = Icons.Get("list-plus");
+    private static readonly Texture2D RenameTex = Icons.Get("pencil");
+    private static readonly Texture2D MoveTex = Icons.Get("arrows-out-cardinal");
+    private static readonly Texture2D PromoteTex = Icons.Get("arrow-left");
+    private static readonly Texture2D DemoteTex = Icons.Get("arrow-right");
+    private static readonly Texture2D UpTex = Icons.Get("arrow-up");
+    private static readonly Texture2D DownTex = Icons.Get("arrow-down");
+    private static readonly Texture2D DeleteTex = Icons.Get("trash");
 
     // Session lifetime: every thing the readout can count.
     private static List<ThingDef>? countable;
 
     private readonly Action draw;
     private readonly Action close;
-    private readonly OrderList<ReadoutUnit> order;
+    private readonly IOrderList order;
     private string selected = AllView;
     private string search = "";
     private Vector2 treeScroll;
@@ -68,14 +68,13 @@ public class Window_OrganizeResources : Window
         preventCameraMotion = false;
         closeOnClickedOutside = false;
         draw = DrawContents;
-        close = () => Failsafe.Later(() => Close());
-        order = new OrderList<ReadoutUnit>(unit => unit.label, IconOf)
+        close = () => Look.Later(() => Close());
+        order = Look.MakeOrderList(new OrderListSpec
         {
-            Hidden = unit => ReadoutData.IsHidden(unit.key),
-            ToggleHidden = unit => ToggleHidden(unit.key),
-            Note = unit => unit.note,
-            IconAsIs = unit => true,
-        };
+            icon = IconOf,
+            hidden = unit => ReadoutData.IsHidden(unit.key),
+            toggleHidden = unit => ToggleHidden(unit.key),
+        });
         if (view != null)
         {
             selected = view;
@@ -93,32 +92,22 @@ public class Window_OrganizeResources : Window
     public override void DoWindowContents(Rect inRect)
     {
         inner = inRect;
-        if (Failsafe.Failed(Part))
+        if (Look.Failed(Part))
         {
-            Rounded.WindowBackground(inRect);
-            CoreWidgets.Empty(inRect, Translations.Of("RRP_OrganizeFailed"));
+            Look.WindowBackground(inRect);
+            Look.Empty(inRect, Translations.Of("RRP_OrganizeFailed"));
             return;
         }
 
-        Theme.BeginMod(ReadoutMod.Instance);
-        try
-        {
-            Failsafe.Run(Part, draw);
-        }
-        finally
-        {
-            Theme.CloseScrolls();
-            Theme.Reset();
-            Theme.EndMod();
-        }
+        Look.Draw(Part, draw);
     }
 
     private void DrawContents()
     {
-        SearchField.StopOnClickAway();
-        Rounded.WindowBackground(inner);
+        Look.StopSearchOnClickAway();
+        Look.WindowBackground(inner);
         Rect rect = inner.ContractedBy(Pad);
-        CoreWidgets.TitleBar(new Rect(rect.x, rect.y, rect.width, TitleHeight), TitleTex, Translations.Of("RRP_OrganizeTitle"), float.MaxValue, close);
+        Look.TitleBar(new Rect(rect.x, rect.y, rect.width, TitleHeight), TitleTex, Translations.Of("RRP_OrganizeTitle"), close);
         Rect body = new Rect(rect.x, rect.y + TitleHeight + Pad, rect.width, rect.height - TitleHeight - Pad);
         Rect left = new Rect(body.x, body.y, LeftWidth, body.height);
         Rect right = new Rect(left.xMax + Pad, body.y, body.width - LeftWidth - Pad, body.height);
@@ -128,13 +117,13 @@ public class Window_OrganizeResources : Window
 
     private void Tree(Rect rect)
     {
-        Rect panel = CoreWidgets.Panel(rect, Translations.Of("RRP_OrganizeGroups"), FolderTex);
+        Rect panel = Look.Panel(rect, Translations.Of("RRP_OrganizeGroups"), FolderTex);
         Rect tools = new Rect(panel.x, panel.yMax - ToolSize, panel.width, ToolSize);
         Rect list = new Rect(panel.x, panel.y, panel.width, tools.y - 6f - panel.y);
 
         List<GroupInfo> groups = ReadoutGroups.All;
         float height = (groups.Count + 2) * RowHeight;
-        Rect view = Theme.BeginScroll(list, ref treeScroll, height);
+        Rect view = Look.BeginScroll(list, ref treeScroll, height);
         try
         {
             float y = 0f;
@@ -150,7 +139,7 @@ public class Window_OrganizeResources : Window
         }
         finally
         {
-            Theme.EndScroll();
+            Look.EndScroll();
         }
 
         GroupTools(tools);
@@ -159,16 +148,16 @@ public class Window_OrganizeResources : Window
     private void TreeRow(Rect rect, string key, string label, Texture? icon, int depth, GroupInfo? group)
     {
         bool chosen = selected == key;
-        CoreWidgets.ListRow(rect, chosen, false, Theme.HighlightBlue);
+        Look.ListRow(rect, chosen, false, Look.HighlightBlue);
         float x = rect.x + 6f + depth * 14f;
         if (icon != null)
         {
-            CoreWidgets.DrawIcon(new Rect(x, Mathf.Round(rect.center.y - 8f), 16f, 16f), icon, chosen ? Theme.TextBright : Theme.TextDim);
+            Look.DrawIcon(new Rect(x, Mathf.Round(rect.center.y - 8f), 16f, 16f), icon, chosen ? Look.TextBright : Look.TextDim);
             x += 22f;
         }
 
-        Color color = group != null && ReadoutData.IsHidden(group.rowKey) ? Theme.TextFaint : Theme.TextBright;
-        Theme.LabelTruncated(new Rect(x, rect.y, rect.xMax - x - 4f, rect.height), label, TextAnchor.MiddleLeft, color);
+        Color color = group != null && ReadoutData.IsHidden(group.rowKey) ? Look.TextFaint : Look.TextBright;
+        Look.LabelTruncated(new Rect(x, rect.y, rect.xMax - x - 4f, rect.height), label, TextAnchor.MiddleLeft, color);
         Event current = Event.current;
         if (group != null && current.type == EventType.MouseDown && current.button == 1 && Mouse.IsOver(rect))
         {
@@ -188,19 +177,19 @@ public class Window_OrganizeResources : Window
         float x = rect.x;
         if (Tool(ref x, rect, NewTex, "RRP_NewGroup", true))
         {
-            Find.WindowStack.Add(new Dialog_GroupName(Translations.Of("RRP_NewGroupTitle"), "", label => selected = ReadoutGroups.NewGroup(label)));
+            Look.OpenPopup(new GroupNamePopup(Translations.Of("RRP_NewGroupTitle"), "", label => selected = ReadoutGroups.NewGroup(label)));
         }
 
         if (Tool(ref x, rect, SubTex, "RRP_NewSubgroup", group != null))
         {
             string parent = group!.key;
-            Find.WindowStack.Add(new Dialog_GroupName("RRP_NewSubgroupTitle".Translate(group.label), "", label => selected = ReadoutGroups.NewGroup(label, parent)));
+            Look.OpenPopup(new GroupNamePopup("RRP_NewSubgroupTitle".Translate(group.label), "", label => selected = ReadoutGroups.NewGroup(label, parent)));
         }
 
         if (Tool(ref x, rect, RenameTex, "RRP_Rename", group != null))
         {
             string key = group!.key;
-            Find.WindowStack.Add(new Dialog_GroupName(Translations.Of("RRP_RenameGroup"), group.label, label => ReadoutGroups.Rename(key, label)));
+            Look.OpenPopup(new GroupNamePopup(Translations.Of("RRP_RenameGroup"), group.label, label => ReadoutGroups.Rename(key, label)));
         }
 
         if (Tool(ref x, rect, MoveTex, "RRP_MoveGroupInto", group != null))
@@ -253,27 +242,27 @@ public class Window_OrganizeResources : Window
     {
         Rect button = new Rect(x, rect.y, ToolSize, ToolSize);
         x += ToolSize + 4f;
-        return CoreWidgets.IconButton(button, icon, Translations.Of(key), Translations.Tip(key), enabled: enabled);
+        return Look.IconButton(button, icon, Translations.Of(key), Translations.Tip(key), enabled: enabled);
     }
 
     private void List(Rect rect)
     {
         GroupInfo? group = ReadoutGroups.Find(selected);
         string title = selected == AllView ? Translations.Of("RRP_OrganizeAll") : selected == HiddenView ? Translations.Of("RRP_OrganizeHidden", Settings.hidden.Count) : group?.label ?? "";
-        Rect panel = CoreWidgets.Panel(rect, title, selected == AllView ? AllTex : selected == HiddenView ? HiddenTex : group?.icon);
+        Rect panel = Look.Panel(rect, title, selected == AllView ? AllTex : selected == HiddenView ? HiddenTex : group?.icon);
         Rebuild();
 
         Rect body = panel;
         if (selected == AllView)
         {
             Rect line = new Rect(panel.x, panel.y, panel.width, SearchHeight);
-            SearchField.Draw(line, ref search, SearchControl, Translations.Of("RRP_SearchHint"));
+            Look.SearchField(line, ref search, SearchControl, Translations.Of("RRP_SearchHint"));
             body.yMin = line.yMax + 6f;
         }
         else
         {
             Rect hint = new Rect(panel.x + 4f, panel.y, panel.width - 8f, 24f);
-            CoreWidgets.Line(hint, Translations.Of(selected == HiddenView ? "RRP_OrganizeHiddenHint" : "RRP_OrganizeGroupHint"), Theme.TextDim);
+            Look.Line(hint, Translations.Of(selected == HiddenView ? "RRP_OrganizeHiddenHint" : "RRP_OrganizeGroupHint"), Look.TextDim);
             body.yMin = hint.yMax + 4f;
         }
 
@@ -287,7 +276,7 @@ public class Window_OrganizeResources : Window
         }
         else if (units.Count == 0)
         {
-            CoreWidgets.Empty(body, Translations.Of("RRP_OrganizeEmptyGroup"));
+            Look.Empty(body, Translations.Of("RRP_OrganizeEmptyGroup"));
         }
         else
         {
@@ -300,10 +289,8 @@ public class Window_OrganizeResources : Window
         Event current = Event.current;
         if (current.type == EventType.MouseDown && current.button == 1 && Mouse.IsOver(rect))
         {
-            // Rows sit OrderList.RowHeight apart with RowGap between, inside its 4 px inset.
-            float y = current.mousePosition.y - rect.y - OrderList<ReadoutUnit>.Padding + listScroll.y;
-            int index = Mathf.FloorToInt(y / (OrderList<ReadoutUnit>.RowHeight + OrderList<ReadoutUnit>.RowGap));
-            if (index >= 0 && index < units.Count && y - index * (OrderList<ReadoutUnit>.RowHeight + OrderList<ReadoutUnit>.RowGap) < OrderList<ReadoutUnit>.RowHeight)
+            int index = order.IndexAt(rect, current.mousePosition, listScroll, units.Count);
+            if (index >= 0)
             {
                 ReadoutMenu.Open(RowOf(units[index]));
                 current.Use();
@@ -328,11 +315,11 @@ public class Window_OrganizeResources : Window
     {
         if (units.Count == 0)
         {
-            CoreWidgets.Empty(rect, Translations.Of("RRP_OrganizeNoMatch"));
+            Look.Empty(rect, Translations.Of("RRP_OrganizeNoMatch"));
             return;
         }
 
-        Rect view = Theme.BeginScroll(rect, ref listScroll, units.Count * RowHeight);
+        Rect view = Look.BeginScroll(rect, ref listScroll, units.Count * RowHeight);
         try
         {
             for (int i = 0; i < units.Count; i++)
@@ -347,13 +334,13 @@ public class Window_OrganizeResources : Window
                 float right = PlainRow(row, i, unit.label, unit.note, IconOf(unit), ReadoutData.IsHidden(unit.key));
                 Rect eye = new Rect(right - 26f, Mathf.Round(row.center.y - 13f), 26f, 26f);
                 bool hidden = ReadoutData.IsHidden(unit.key);
-                if (CoreWidgets.IconButton(eye, hidden ? HiddenTex : ShowTex, Translations.Of(hidden ? "RRP_Show" : "RRP_Hide"), Translations.Of("RRP_ShowHideTip")))
+                if (Look.IconButton(eye, hidden ? HiddenTex : ShowTex, Translations.Of(hidden ? "RRP_Show" : "RRP_Hide"), Translations.Of("RRP_ShowHideTip")))
                 {
                     ToggleHidden(unit.key);
                 }
 
                 Rect folder = new Rect(eye.x - 28f, eye.y, 26f, 26f);
-                if (CoreWidgets.IconButton(folder, FolderTex, Translations.Of("RRP_MoveToGroup"), Translations.Of("RRP_MoveToGroupTip")))
+                if (Look.IconButton(folder, FolderTex, Translations.Of("RRP_MoveToGroup"), Translations.Of("RRP_MoveToGroupTip")))
                 {
                     Row target = RowOf(unit);
                     ReadoutMenu.OpenGroupPicker(Translations.Of("RRP_MoveToGroup"), unit.def != null ? ReadoutGroups.GroupOf(unit.def) : "", null,
@@ -363,7 +350,7 @@ public class Window_OrganizeResources : Window
         }
         finally
         {
-            Theme.EndScroll();
+            Look.EndScroll();
         }
     }
 
@@ -371,11 +358,11 @@ public class Window_OrganizeResources : Window
     {
         if (hiddenKeys.Count == 0)
         {
-            CoreWidgets.Empty(rect, Translations.Of("RRP_OrganizeNothingHidden"));
+            Look.Empty(rect, Translations.Of("RRP_OrganizeNothingHidden"));
             return;
         }
 
-        Rect view = Theme.BeginScroll(rect, ref listScroll, hiddenKeys.Count * RowHeight);
+        Rect view = Look.BeginScroll(rect, ref listScroll, hiddenKeys.Count * RowHeight);
         try
         {
             for (int i = 0; i < hiddenKeys.Count; i++)
@@ -389,7 +376,7 @@ public class Window_OrganizeResources : Window
 
                 float right = PlainRow(row, i, label, kind, icon, false);
                 Rect show = new Rect(right - 80f, Mathf.Round(row.center.y - 13f), 80f, 26f);
-                if (CoreWidgets.Button(show, Translations.Of("RRP_Show"), ShowTex))
+                if (Look.Button(show, Translations.Of("RRP_Show"), ShowTex))
                 {
                     Settings.hidden.Remove(key);
                     Settings.Changed();
@@ -398,25 +385,25 @@ public class Window_OrganizeResources : Window
         }
         finally
         {
-            Theme.EndScroll();
+            Look.EndScroll();
         }
     }
 
     // Background, icon, label and note; returns the x where buttons on the right end.
     private static float PlainRow(Rect row, int index, string label, string note, Texture? icon, bool faded)
     {
-        CoreWidgets.ListRow(row, false, index % 2 == 1, Theme.HighlightGray);
+        Look.ListRow(row, false, index % 2 == 1, Look.HighlightGray);
         float alpha = faded ? 0.45f : 1f;
         if (icon != null)
         {
             GUI.color = new Color(1f, 1f, 1f, alpha);
-            CoreWidgets.DrawIcon(new Rect(row.x + 6f, Mathf.Round(row.center.y - 11f), 22f, 22f), icon);
+            Look.DrawIcon(new Rect(row.x + 6f, Mathf.Round(row.center.y - 11f), 22f, 22f), icon);
             GUI.color = Color.white;
         }
 
-        float labelWidth = Mathf.Min(CoreWidgets.Width(label) + 4f, row.width * 0.5f);
-        CoreWidgets.Line(new Rect(row.x + 34f, row.y, labelWidth, row.height), label, Faces.Fade(Theme.TextBright, alpha));
-        CoreWidgets.Line(new Rect(row.x + 34f + labelWidth + 8f, row.y, row.width - labelWidth - 34f - 8f - 120f, row.height), note, Theme.TextFaint);
+        float labelWidth = Mathf.Min(Look.Width(label) + 4f, row.width * 0.5f);
+        Look.Line(new Rect(row.x + 34f, row.y, labelWidth, row.height), label, Look.Fade(Look.TextBright, alpha));
+        Look.Line(new Rect(row.x + 34f + labelWidth + 8f, row.y, row.width - labelWidth - 34f - 8f - 120f, row.height), note, Look.TextFaint);
         return row.xMax - 4f;
     }
 

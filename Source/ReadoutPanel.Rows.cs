@@ -1,4 +1,4 @@
-using UIRethemed.Core;
+using ResourceReadoutPlus.Ui;
 using UnityEngine;
 using Verse;
 
@@ -11,13 +11,13 @@ public static partial class ReadoutPanel
     private const float IconSize = 20f;
     private const float ArrowWidth = 10f;
 
-    private static Color LowColor => Theme.ModColor(PackageId, "Low");
-    private static Color RisingColor => Theme.ModColor(PackageId, "Rising");
-    private static Color FallingColor => Theme.ModColor(PackageId, "Falling");
-    private static Color NewColor => Theme.ModColor(PackageId, "New");
+    private static Color LowColor => Look.ModColor("Low");
+    private static Color RisingColor => Look.ModColor("Rising");
+    private static Color FallingColor => Look.ModColor("Falling");
+    private static Color NewColor => Look.ModColor("New");
 
-    private static readonly Texture2D NewTex = CoreWidgets.Icon("sparkle");
-    private static readonly Texture2D BackTex = CoreWidgets.Icon("arrow-counter-clockwise");
+    private static readonly Texture2D NewTex = Icons.Get("sparkle");
+    private static readonly Texture2D BackTex = Icons.Get("arrow-counter-clockwise");
 
     private static void DrawRow(Row row, Rect rect, int index)
     {
@@ -43,7 +43,7 @@ public static partial class ReadoutPanel
         GUI.color = Color.white;
         if (row.pinnedEnd)
         {
-            Theme.Divider(rect.x + 4f, rect.yMax - 1f, rect.width - 8f);
+            Look.Divider(rect.x + 4f, rect.yMax - 1f, rect.width - 8f);
         }
 
         if (!dragging && interactive && row.tipBody != null)
@@ -54,7 +54,7 @@ public static partial class ReadoutPanel
             }
             else
             {
-                CoreWidgets.LazyTip(rect, row.tipTitle, row.tipBody);
+                Look.RowTip(rect, row);
             }
         }
     }
@@ -65,18 +65,18 @@ public static partial class ReadoutPanel
     private static void DrawHeader(Row row, Rect rect)
     {
         float opacity = Opacity;
-        float hover = ThemeMotion.Hover(rect, HeaderSalt, interactive && Mouse.IsOver(rect));
-        Rounded.Fill(rect, Faces.Fade(Theme.BG, opacity));
-        Rounded.Border(rect, Faces.Fade(Color.Lerp(Color.Lerp(Theme.BGDark, Theme.HighlightGray, 0.35f), Theme.HighlightGray, hover * 0.5f), opacity));
+        float hover = Look.Hover(rect, HeaderSalt, interactive && Mouse.IsOver(rect));
+        Look.RoundedFill(rect, Look.Fade(Look.BG, opacity));
+        Look.RoundedBorder(rect, Look.Fade(Color.Lerp(Color.Lerp(Look.BGDark, Look.HighlightGray, 0.35f), Look.HighlightGray, hover * 0.5f), opacity));
         if (hover > 0f)
         {
-            Rounded.Fill(rect.ContractedBy(2f), new Color(1f, 1f, 1f, 0.06f * hover));
+            Look.RoundedFill(rect.ContractedBy(2f), new Color(1f, 1f, 1f, 0.06f * hover));
         }
 
-        CoreWidgets.DrawIcon(new Rect(rect.x + 6f, rect.y, 12f, rect.height), row.open ? CoreWidgets.ExpandedTex : CoreWidgets.CollapsedTex, Color.Lerp(Theme.TextFaint, Theme.TextBright, hover), 12f);
+        Look.DrawIcon(new Rect(rect.x + 6f, rect.y, 12f, rect.height), row.open ? Look.ExpandedTex : Look.CollapsedTex, Color.Lerp(Look.TextFaint, Look.TextBright, hover), 12f);
         if (row.low)
         {
-            Rounded.Fill(rect.ContractedBy(1f), Faces.Fade(LowColor, 0.18f));
+            Look.RoundedFill(rect.ContractedBy(1f), Look.Fade(LowColor, 0.18f));
         }
 
         Rect icon = new Rect(rect.x + 20f, Mathf.Round(rect.center.y - 8f), 16f, 16f);
@@ -84,7 +84,7 @@ public static partial class ReadoutPanel
         {
             if (row.kind == RowKind.Group)
             {
-                CoreWidgets.DrawIcon(icon, row.icon, Theme.TextDim);
+                Look.DrawIcon(icon, row.icon, Look.TextDim);
             }
             else
             {
@@ -98,34 +98,34 @@ public static partial class ReadoutPanel
         if (Settings.showNames)
         {
             float nameLeft = icon.xMax + 6f;
-            Theme.LabelTruncated(new Rect(nameLeft, rect.y, countLeft - 4f - nameLeft, rect.height), row.label, TextAnchor.MiddleLeft, Theme.TextBright);
+            Look.LabelTruncated(new Rect(nameLeft, rect.y, countLeft - 4f - nameLeft, rect.height), row.label, TextAnchor.MiddleLeft, Look.TextBright);
         }
     }
 
     private static void DrawThing(Row row, Rect rect, int index)
     {
         float opacity = Opacity;
-        float hover = ThemeMotion.Hover(rect, ThingSalt, interactive && Mouse.IsOver(rect));
-        Color fill = index % 2 == 1 ? Color.Lerp(Theme.BG, Theme.BGDark, 0.5f) : Theme.BG;
-        Rounded.Fill(rect, Faces.Fade(fill, opacity));
+        float hover = Look.Hover(rect, ThingSalt, interactive && Mouse.IsOver(rect));
+        Color fill = index % 2 == 1 ? Color.Lerp(Look.BG, Look.BGDark, 0.5f) : Look.BG;
+        Look.RoundedFill(rect, Look.Fade(fill, opacity));
         if (hover > 0f)
         {
-            Rounded.Fill(rect, new Color(1f, 1f, 1f, 0.05f * hover));
+            Look.RoundedFill(rect, new Color(1f, 1f, 1f, 0.05f * hover));
         }
 
         if (row.low)
         {
-            Rounded.Fill(rect.ContractedBy(1f), Faces.Fade(LowColor, 0.18f));
+            Look.RoundedFill(rect.ContractedBy(1f), Look.Fade(LowColor, 0.18f));
         }
         else if (row.mark != ResourceDiscoveries.None)
         {
-            Rounded.Fill(rect.ContractedBy(1f), Faces.Fade(NewColor, 0.16f));
+            Look.RoundedFill(rect.ContractedBy(1f), Look.Fade(NewColor, 0.16f));
         }
 
         if (row.kind == RowKind.Family)
         {
             Rect caret = new Rect(rect.x + 2f, rect.y, CaretWidth, rect.height);
-            CoreWidgets.DrawIcon(caret, row.open ? CoreWidgets.ExpandedTex : CoreWidgets.CollapsedTex, Theme.TextDim, 10f);
+            Look.DrawIcon(caret, row.open ? Look.ExpandedTex : Look.CollapsedTex, Look.TextDim, 10f);
         }
 
         Rect icon = new Rect(rect.x + 2f + CaretWidth, Mathf.Round(rect.center.y - IconSize / 2f), IconSize, IconSize);
@@ -138,7 +138,7 @@ public static partial class ReadoutPanel
         if (row.mark != ResourceDiscoveries.None)
         {
             Rect badge = new Rect(icon.xMax - 8f, icon.y - 3f, 12f, 12f);
-            CoreWidgets.DrawIcon(badge, row.mark == ResourceDiscoveries.New ? NewTex : BackTex, NewColor, 12f);
+            Look.DrawIcon(badge, row.mark == ResourceDiscoveries.New ? NewTex : BackTex, NewColor, 12f);
         }
 
         float countRight = rect.xMax - 4f - (Settings.trends ? ArrowWidth : 0f);
@@ -147,13 +147,13 @@ public static partial class ReadoutPanel
         if (Settings.showNames)
         {
             float nameLeft = icon.xMax + 5f;
-            Theme.LabelTruncated(new Rect(nameLeft, rect.y, countLeft - 4f - nameLeft, rect.height), row.label, TextAnchor.MiddleLeft, Theme.TextBright);
+            Look.LabelTruncated(new Rect(nameLeft, rect.y, countLeft - 4f - nameLeft, rect.height), row.label, TextAnchor.MiddleLeft, Look.TextBright);
         }
 
         if (row.trend != 0)
         {
             Rect marker = new Rect(rect.xMax - 4f - ArrowWidth + 1f, Mathf.Round(rect.center.y - 4f), 8f, 8f);
-            CoreWidgets.TrendArrow(marker, row.trend > 0, row.trend > 0 ? RisingColor : FallingColor);
+            Look.TrendArrow(marker, row.trend > 0, row.trend > 0 ? RisingColor : FallingColor);
         }
     }
 
@@ -164,17 +164,17 @@ public static partial class ReadoutPanel
         {
             if (row.runOutWidth < 0f)
             {
-                row.runOutWidth = CoreWidgets.Width(row.runOutText) + 2f;
+                row.runOutWidth = Look.Width(row.runOutText) + 2f;
             }
 
             left -= row.runOutWidth + 4f;
-            CoreWidgets.Line(new Rect(left, rect.y, row.runOutWidth, rect.height), row.runOutText, FallingColor, GameFont.Small, TextAnchor.MiddleRight);
+            Look.Line(new Rect(left, rect.y, row.runOutWidth, rect.height), row.runOutText, FallingColor, GameFont.Small, TextAnchor.MiddleRight);
         }
 
         if (row.marked && row.kind != RowKind.Item)
         {
             left -= 10f;
-            Rounded.Circle(new Vector2(left + 3f, rect.center.y), 3f, NewColor);
+            Look.Circle(new Vector2(left + 3f, rect.center.y), 3f, NewColor);
         }
 
         return left;
@@ -185,10 +185,10 @@ public static partial class ReadoutPanel
     {
         if (row.countWidth < 0f)
         {
-            row.countWidth = CoreWidgets.Width(row.countText) + 2f;
+            row.countWidth = Look.Width(row.countText) + 2f;
         }
 
         countLeft = countRight - row.countWidth;
-        CoreWidgets.Line(new Rect(countLeft, rect.y, row.countWidth, rect.height), row.countText, row.low ? LowColor : Theme.TextBright, GameFont.Small, TextAnchor.MiddleRight);
+        Look.Line(new Rect(countLeft, rect.y, row.countWidth, rect.height), row.countText, row.low ? LowColor : Look.TextBright, GameFont.Small, TextAnchor.MiddleRight);
     }
 }

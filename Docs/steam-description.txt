@@ -1,6 +1,6 @@
 [b]Replaces the resource list at the top left of the map with a tidy, foldable panel that tells you what you have, what's running low and what's changing.[/b]
 
-No more columns of unlabeled icons: resources are sorted into groups you recognize, with names, totals and helpful tooltips. It's built on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed - Core[/url] and matches the look of the UI Rethemed mods.
+No more columns of unlabeled icons: resources are sorted into groups you recognize, with names, totals and helpful tooltips. With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed - Core[/url] active it matches the look of the UI Rethemed mods; without it, it uses the base game's look.
 
 [h2]Features[/h2]
 [list]
@@ -24,7 +24,7 @@ No more columns of unlabeled icons: resources are sorted into groups you recogni
 [*][b]Hide and search:[/b] Hide rows you don't care about, show zero counts, and filter the list with the search box.
 [*][b]Settings cog and opacity:[/b] A cog on the panel switches the list, changes what rows show and opens the settings, where a slider sets how solid the background is. The panel can also stay folded until you point at it, or drop its title bar so only the resources show.
 [*][b]Fold away:[/b] Fold the whole panel to a slim strip when you want the map clear.
-[*][b]Colors:[/b] The low stock, rising, falling and new colors can be changed in UI Rethemed - Core's theme settings.
+[*][b]Colors:[/b] With UI Rethemed - Core, the low stock, rising, falling and new colors can be changed in its theme settings.
 [/list]
 
 [h2]Compatibility[/h2]

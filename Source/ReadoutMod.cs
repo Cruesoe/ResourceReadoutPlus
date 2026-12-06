@@ -1,6 +1,6 @@
 using System;
 using HarmonyLib;
-using UIRethemed.Core;
+using ResourceReadoutPlus.Ui;
 using UnityEngine;
 using Verse;
 
@@ -19,7 +19,6 @@ public class ReadoutMod : Mod
     {
         Instance = this;
         Settings = GetSettings<ReadoutSettings>();
-        WindowHooks.BeforeWindows(() => Settings.FlushIfDue());
         Patch();
         LongEventHandler.ExecuteWhenFinished(Startup);
     }
@@ -31,7 +30,16 @@ public class ReadoutMod : Mod
 
     public override void DoSettingsWindowContents(Rect inRect)
     {
-        SettingsPage.Draw(inRect);
+        try
+        {
+            Skin.Current.SettingsPage(inRect);
+        }
+        catch (Exception exception) when (Skin.Themed)
+        {
+            Skin.FallBack(exception);
+        }
+
+        Skin.Current.Reset();
     }
 
     // Class by class, so one failing patch is reported on its own.

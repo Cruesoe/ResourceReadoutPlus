@@ -1,6 +1,5 @@
 using System.Text;
 using RimWorld;
-using UIRethemed.Core;
 using Verse;
 
 namespace ResourceReadoutPlus;
@@ -49,7 +48,7 @@ public static class ReadoutTips
         ThingDef def = row.def!;
         if (!def.description.NullOrEmpty())
         {
-            Text.AppendLine(HoverCard.FirstParagraph(def.description.CapitalizeFirst()));
+            Text.AppendLine(FirstParagraph(def.description.CapitalizeFirst()));
             Text.AppendLine();
         }
 
@@ -88,5 +87,11 @@ public static class ReadoutTips
     private static void Line(string text)
     {
         Text.AppendLine(text);
+    }
+
+    private static string FirstParagraph(string text)
+    {
+        int end = text.IndexOf("\n\n", System.StringComparison.Ordinal);
+        return (end > 0 ? text.Substring(0, end) : text).Trim();
     }
 }
