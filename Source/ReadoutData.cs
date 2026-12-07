@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using RimWorld;
-using UIRethemed.Core;
 using UnityEngine;
 using Verse;
 
@@ -570,7 +569,24 @@ public static partial class ReadoutData
 
     public static string Format(int count)
     {
-        return Settings.shortNumbers ? CoreWidgets.ShortAmount(count) : count.ToStringCached();
+        return Settings.shortNumbers ? ShortAmount(count) : count.ToStringCached();
+    }
+
+    // Thousands as k from ten thousand, millions as M.
+    private static string ShortAmount(float value)
+    {
+        float size = Mathf.Abs(value);
+        if (size >= 1000000f)
+        {
+            return (value / 1000000f).ToString(size >= 10000000f ? "0" : "0.#") + "M";
+        }
+
+        if (size >= 10000f)
+        {
+            return (value / 1000f).ToString(size >= 100000f ? "0" : "0.#") + "k";
+        }
+
+        return Mathf.RoundToInt(value).ToString("N0");
     }
 
     private static void BuildPinned(Map map)

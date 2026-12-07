@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
-using UIRethemed.Core;
+using ResourceReadoutPlus.Ui;
 using Verse;
 
 namespace ResourceReadoutPlus;
@@ -453,7 +453,7 @@ public static class ReadoutGroups
     {
         if (!Cache.TryGetValue(key, out GroupInfo? group))
         {
-            group = new GroupInfo { key = key, rowKey = Keys.OfGroup(key), icon = CoreWidgets.Icon(icon), childList = Keys.GroupsOf(key) };
+            group = new GroupInfo { key = key, rowKey = Keys.OfGroup(key), icon = Icons.Get(icon), childList = Keys.GroupsOf(key) };
             Cache[key] = group;
         }
 

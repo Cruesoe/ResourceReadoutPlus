@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using RimWorld;
-using UIRethemed.Core;
+using ResourceReadoutPlus.Ui;
 using UnityEngine;
 using Verse;
 
 namespace ResourceReadoutPlus;
 
-public sealed class ResourceTipCard : ICardContent
+public sealed class ResourceTipCard : ITipCard
 {
     private const float MinWidth = 240f;
     private const float MaxWidth = 300f;
@@ -48,14 +48,14 @@ public sealed class ResourceTipCard : ICardContent
 
     public static void Region(Rect rect, Row row)
     {
-        if (Event.current.type != EventType.Repaint || !Mouse.IsOver(rect) || CoreWidgets.HoldTips)
+        if (Event.current.type != EventType.Repaint || !Mouse.IsOver(rect) || Look.HoldTips)
         {
             return;
         }
 
         row.tipText ??= row.tipBody?.Invoke() ?? "";
         Instance.row = row;
-        HoverCard.ContentRegion(rect, row.key.GetHashCode(), row.label, Instance, row.tipText);
+        Look.CardTip(rect, row.key.GetHashCode(), row.label, Instance, row.tipText);
     }
 
     public float Width
@@ -114,7 +114,7 @@ public sealed class ResourceTipCard : ICardContent
         return height;
     }
 
-    public void Draw(Rect rect, float alpha, float age)
+    public void Draw(Rect rect, float alpha)
     {
         if (row == null)
         {
@@ -127,7 +127,7 @@ public sealed class ResourceTipCard : ICardContent
         {
             bool wrap = Text.WordWrap;
             Text.WordWrap = true;
-            Theme.Label(new Rect(rect.x, y, rect.width, text), row.tipText, TextAnchor.UpperLeft, CardParts.Fade(Theme.TextBright, alpha));
+            Look.Label(new Rect(rect.x, y, rect.width, text), row.tipText, TextAnchor.UpperLeft, Look.Fade(Look.TextBright, alpha));
             Text.WordWrap = wrap;
             y += text;
         }
@@ -139,8 +139,8 @@ public sealed class ResourceTipCard : ICardContent
 
         y += Gap;
         Rect captionRect = new Rect(rect.x, y, rect.width, CaptionHeight);
-        Theme.Label(captionRect, caption, TextAnchor.MiddleLeft, CardParts.Fade(Theme.TextDim, alpha));
-        Theme.Label(captionRect, range, TextAnchor.MiddleRight, CardParts.Fade(Theme.TextDim, alpha));
+        Look.Label(captionRect, caption, TextAnchor.MiddleLeft, Look.Fade(Look.TextDim, alpha));
+        Look.Label(captionRect, range, TextAnchor.MiddleRight, Look.Fade(Look.TextDim, alpha));
         Rect plot = new Rect(rect.x, captionRect.yMax, rect.width, ChartHeight);
         DrawChart(plot, alpha);
     }
@@ -152,12 +152,12 @@ public sealed class ResourceTipCard : ICardContent
             return;
         }
 
-        Rounded.Fill(plot, CardParts.Fade(Theme.BGDark, alpha));
+        Look.RoundedFill(plot, Look.Fade(Look.BGDark, alpha));
         Rect inside = plot.ContractedBy(5f);
         if (row!.minimum >= low && row.minimum <= high)
         {
             float y = Mathf.Round(Y(inside, row.minimum));
-            Theme.Fill(new Rect(inside.x, y, inside.width, 1f), CardParts.Fade(Theme.ModColor(ReadoutPanel.PackageId, "Low"), 0.7f * alpha));
+            Look.Fill(new Rect(inside.x, y, inside.width, 1f), Look.Fade(Look.ModColor("Low"), 0.7f * alpha));
         }
 
         int first = ticks[0];
@@ -169,13 +169,13 @@ public sealed class ResourceTipCard : ICardContent
             points.Add(new Vector2(x, Y(inside, values[i])));
         }
 
-        Color line = CardParts.Fade(Color.Lerp(Theme.HighlightBlue, Color.white, 0.2f), alpha);
+        Color line = Look.Fade(Color.Lerp(Look.HighlightBlue, Color.white, 0.2f), alpha);
         for (int i = 1; i < points.Count; i++)
         {
-            Beams.Stretch(points[i - 1], points[i], line, line, 2f);
+            Look.Segment(points[i - 1], points[i], line, 2f);
         }
 
-        Rounded.Circle(points[points.Count - 1], 3f, line);
+        Look.Circle(points[points.Count - 1], 3f, line);
     }
 
     private float Y(Rect rect, int value)

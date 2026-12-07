@@ -49,6 +49,9 @@ public sealed class Row
     // Tooltip text, built the first time the row is hovered.
     public string? tipText;
 
+    // The label and tooltip text together, for the base game's tooltip.
+    public string? tipJoined;
+
     public bool expandable;
     public bool open;
 

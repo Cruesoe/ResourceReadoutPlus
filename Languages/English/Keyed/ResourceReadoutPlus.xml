@@ -36,6 +36,7 @@
   <RRP_SortByChangeTip>Within each group, the resources that changed most over the trend period come first. Rows can't be dragged while this is on.</RRP_SortByChangeTip>
   <RRP_NeedsTrends>Needs Show trends, in the mod settings.</RRP_NeedsTrends>
   <RRP_NeedsNewMarks>Needs Mark new resources, in the mod settings.</RRP_NeedsNewMarks>
+  <RRP_NeedsHoverChart>Needs Chart in tooltips, in the mod settings.</RRP_NeedsHoverChart>
   <RRP_MarkSeen>Mark as seen</RRP_MarkSeen>
   <RRP_MarkAllSeen>Mark everything as seen</RRP_MarkAllSeen>
   <RRP_DaysShort>{0}d</RRP_DaysShort>
@@ -109,6 +110,8 @@
   <RRP_MenuPanel>Panel</RRP_MenuPanel>
   <RRP_FilterMenu>Filter...</RRP_FilterMenu>
   <RRP_FoldPanel>Fold panel</RRP_FoldPanel>
+  <RRP_FoldPanelTip>Folds the panel to a narrow strip. Click the strip to open it again.</RRP_FoldPanelTip>
+  <RRP_ResetToUsual>Reset to {0}</RRP_ResetToUsual>
   <RRP_Unhide>Unhide... ({0})</RRP_Unhide>
   <RRP_UnhideTitle>Unhide</RRP_UnhideTitle>
   <RRP_ShowAllHidden>Show all hidden</RRP_ShowAllHidden>

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
-using UIRethemed.Core;
+using ResourceReadoutPlus.Ui;
 using UnityEngine;
 using Verse;
 using Verse.Sound;
@@ -9,6 +9,10 @@ namespace ResourceReadoutPlus;
 
 public static partial class ReadoutPanel
 {
+    private const float DragStart = 6f;
+    private const float EdgeZone = 30f;
+    private const float EdgeSpeed = 400f;
+
     private static Row? pressRow;
     private static Vector2 pressAt;
     private static bool dragging;
@@ -51,7 +55,7 @@ public static partial class ReadoutPanel
         }
 
         Event current = Event.current;
-        if (current.type == EventType.Repaint && !ListDrag.Held)
+        if (current.type == EventType.Repaint && !Input.GetMouseButton(0))
         {
             ResetPress();
             return;
@@ -59,7 +63,7 @@ public static partial class ReadoutPanel
 
         if (current.type == EventType.MouseDrag)
         {
-            if (!dragging && pressRow.draggable && ReadoutData.search.NullOrEmpty() && ListDrag.PastStart(pressAt, current.mousePosition))
+            if (!dragging && pressRow.draggable && ReadoutData.search.NullOrEmpty() && (current.mousePosition - pressAt).sqrMagnitude >= DragStart * DragStart)
             {
                 dragging = true;
             }
@@ -93,7 +97,32 @@ public static partial class ReadoutPanel
         else if (current.type == EventType.Repaint && dragging)
         {
             int slot = DropSlot(rows, current.mousePosition.y);
-            Theme.Fill(new Rect(0f, slot * RowHeight - 1f, width, 2f), Theme.HighlightYellow);
+            Look.Fill(new Rect(0f, slot * RowHeight - 1f, width, 2f), Look.HighlightYellow);
+        }
+    }
+
+    // While dragging, scrolls when the mouse is near the top or bottom of the list.
+    private static void ScrollNearEdges(Rect outRect, ref Vector2 scroll, float contentHeight)
+    {
+        if (Event.current.type != EventType.Repaint)
+        {
+            return;
+        }
+
+        Vector2 mouse = Event.current.mousePosition;
+        if (mouse.x < outRect.x || mouse.x > outRect.xMax)
+        {
+            return;
+        }
+
+        float step = EdgeSpeed * Time.unscaledDeltaTime;
+        if (mouse.y < outRect.y + EdgeZone)
+        {
+            scroll.y = Mathf.Max(0f, scroll.y - step);
+        }
+        else if (mouse.y > outRect.yMax - EdgeZone)
+        {
+            scroll.y = Mathf.Min(Mathf.Max(0f, contentHeight - outRect.height), scroll.y + step);
         }
     }
 
