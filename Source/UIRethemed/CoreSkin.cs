@@ -10,7 +10,6 @@ using CoreSidePanel = UIRethemed.Core.SidePanel;
 
 namespace ResourceReadoutPlusUIRethemed;
 
-/// <summary>UI Rethemed - Core's look.</summary>
 [StaticConstructorOnStartup]
 public sealed class CoreSkin : Skin
 {

@@ -526,12 +526,7 @@ public static class ReadoutMenu
             on = available && (Settings.filters & kind) != 0,
             enabled = available,
             tip = available || needs == null ? (key + "Tip").Translate() : needs.Translate(),
-            action = () =>
-            {
-                Settings.filters ^= kind;
-                Settings.filtering = Settings.filters != ShowFilter.None;
-                Settings.Changed();
-            },
+            action = () => SettingsActions.ToggleFilter(kind),
         };
     }
 

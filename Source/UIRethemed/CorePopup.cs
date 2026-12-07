@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace ResourceReadoutPlusUIRethemed;
 
-/// <summary>Core's window around a popup.</summary>
 public sealed class CorePopup : ThemedPopup, IPopupHost
 {
     private readonly Popup popup;
@@ -13,6 +12,7 @@ public sealed class CorePopup : ThemedPopup, IPopupHost
     {
         this.popup = popup;
         popup.window = this;
+        closeOnAccept = false;
         if (popup.Dialog)
         {
             AsDialog();

@@ -5,7 +5,6 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>The settings page in the base game's look.</summary>
 [StaticConstructorOnStartup]
 public static class SettingsPage
 {

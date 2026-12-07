@@ -10,7 +10,6 @@ public class ResourceTrends : GameComponent
 {
     private const string Series = "count";
 
-    // Ten days of hourly samples.
     private const int MostSamples = GenDate.HoursPerDay * 10;
 
     public static ResourceTrends? Current;

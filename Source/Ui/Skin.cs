@@ -326,7 +326,6 @@ public class Skin
 
     public virtual float ButtonWidth(string label, bool icon) => Width(label) + 24f;
 
-    // A titled box; returns the room inside it.
     public virtual Rect Panel(Rect rect, string title, Texture? icon)
     {
         Widgets.DrawMenuSection(rect);
@@ -342,7 +341,6 @@ public class Skin
         return new Rect(rect.x + 6f, bar.yMax + 2f, rect.width - 12f, rect.height - TitleHeight - 8f);
     }
 
-    // A window's title with its close button; returns the room left on the bar.
     public virtual Rect TitleBar(Rect rect, Texture? icon, string name, Action close)
     {
         float x = rect.x + 4f;
@@ -365,7 +363,6 @@ public class Skin
         return new Rect(x, rect.y, closeRect.x - 8f - x, rect.height);
     }
 
-    // A button on a title bar, placed leftwards from right.
     public virtual bool TitleTool(Rect titleBar, ref float right, Texture icon, string? title, string? tip, bool on = false)
     {
         Rect rect = new Rect(right - ToolSize, Mathf.Round(titleBar.center.y - ToolSize / 2f), ToolSize, ToolSize);
@@ -430,7 +427,6 @@ public class Skin
         return true;
     }
 
-    // Keeps clicks on the panel from reaching the map below it.
     public virtual void TakeClicks(Rect rect)
     {
         Event current = Event.current;
@@ -646,7 +642,6 @@ public class Skin
         Find.WindowStack.Add(new Window_Popup(popup));
     }
 
-    // A popup that blocks input around it is open.
     public bool PopupOpen
     {
         get

@@ -5,7 +5,6 @@ using Verse;
 
 namespace ResourceReadoutPlus.Ui;
 
-/// <summary>The base game's window around a popup.</summary>
 public class Window_Popup : Window, IPopupHost
 {
     private const float TitleHeight = 36f;
@@ -24,6 +23,7 @@ public class Window_Popup : Window, IPopupHost
         forcePause = false;
         preventCameraMotion = false;
         closeOnClickedOutside = true;
+        closeOnAccept = false;
         absorbInputAroundWindow = popup.AbsorbInput;
         layer = popup.Dialog ? WindowLayer.Dialog : WindowLayer.Super;
         soundAppear = SoundDefOf.InfoCard_Open;

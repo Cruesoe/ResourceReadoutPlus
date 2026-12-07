@@ -5,7 +5,6 @@ using Verse;
 
 namespace ResourceReadoutPlus.Ui;
 
-/// <summary>Draws through the current skin.</summary>
 public static class Look
 {
     private static Skin S => Skin.Current;

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <!-- The readout reads these colors by key. -->
   <UIRethemed.Core.ModThemeDef>
     <defName>ResourceReadoutPlus_Theme</defName>
     <label>resource readout+</label>

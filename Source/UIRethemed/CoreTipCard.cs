@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace ResourceReadoutPlusUIRethemed;
 
-/// <summary>Hands a tooltip card's contents to Core's hover card.</summary>
 public sealed class CoreTipCard : ICardContent
 {
     public ITipCard? content;

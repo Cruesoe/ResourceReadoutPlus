@@ -35,11 +35,7 @@ public static class SettingsActions
                 label = ReadoutPanel.ModeTitle(mode),
                 tip = ReadoutPanel.ModeTip(mode),
                 on = Settings.mode == mode,
-                action = () =>
-                {
-                    Settings.mode = captured;
-                    Settings.Changed();
-                },
+                action = () => ReadoutPanel.SetMode(captured),
             });
         }
 
@@ -101,7 +97,6 @@ public static class SettingsActions
         Settings.Changed();
     }
 
-    // The combined categories differ from the usual set.
     public static bool FamiliesChanged()
     {
         List<string> families = Settings.families;
