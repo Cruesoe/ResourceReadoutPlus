@@ -3,7 +3,7 @@
   <name>Resource Readout+</name>
   <author>Cruesoe</author>
   <packageId>cruesoe.resourcereadoutplus</packageId>
-  <modVersion IgnoreIfNoMatchingField="True">261207</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">261209</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
