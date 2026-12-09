@@ -89,9 +89,10 @@ public class ResourceTrends : GameComponent
         return true;
     }
 
+    // A new game initializes off the main thread, where the group icons can't load.
     public override void FinalizeInit()
     {
-        SafeSample();
+        LongEventHandler.ExecuteWhenFinished(SafeSample);
     }
 
     public override void GameComponentTick()
