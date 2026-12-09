@@ -176,7 +176,7 @@ public static partial class ReadoutData
                     return true;
                 }
             }
-            else if (child is ThingDef thing && thing.PlayerAcquirable && !Pinned.Contains(Keys.Of(thing)) && Visible(thing, CountOf(thing)))
+            else if (child is ThingDef thing && thing.PlayerAcquirable && !PinnedDef(thing) && Visible(thing, CountOf(thing)))
             {
                 return true;
             }

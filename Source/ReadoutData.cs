@@ -123,6 +123,12 @@ public static partial class ReadoutData
         return Pinned.Contains(key);
     }
 
+    // Pinned on its own or as a member of a pinned look-alike family, which keeps its members while separated.
+    private static bool PinnedDef(ThingDef def)
+    {
+        return Pinned.Contains(Keys.Of(def)) || (def.FirstThingCategory is ThingCategoryDef family && Pinned.Contains(FamilyKey(family)));
+    }
+
     private static void EnsureSets()
     {
         if (setsFor == Settings.version)
@@ -346,7 +352,7 @@ public static partial class ReadoutData
         Dictionary<ThingCategoryDef, ReadoutUnit>? families = null;
         foreach (ThingDef def in defs)
         {
-            if (!withPinned && Pinned.Contains(Keys.Of(def)))
+            if (!withPinned && PinnedDef(def))
             {
                 continue;
             }
@@ -678,15 +684,14 @@ public static partial class ReadoutData
     {
         foreach (ThingDef def in Resources)
         {
-            string key = Keys.Of(def);
-            if (Pinned.Contains(key) || (FamilyOf(def) is ThingCategoryDef family && Pinned.Contains(FamilyKey(family))))
+            if (PinnedDef(def))
             {
                 continue;
             }
 
             if (SearchHit(def) && Visible(def, CountOf(def)))
             {
-                AddThing(map, def, 0, "", key, draggable: false);
+                AddThing(map, def, 0, "", Keys.Of(def), draggable: false);
             }
         }
     }
@@ -789,7 +794,7 @@ public static partial class ReadoutData
         {
             foreach (ThingDef def in defs)
             {
-                if (!Pinned.Contains(Keys.Of(def)) && Visible(def, CountOf(def)))
+                if (!PinnedDef(def) && Visible(def, CountOf(def)))
                 {
                     return true;
                 }
