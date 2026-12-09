@@ -20,6 +20,7 @@ public sealed class CoreSkin : Skin
         try
         {
             Use(new CoreSkin());
+            SettingsWindow.UseTheme(ReadoutMod.Instance);
         }
         catch (Exception exception)
         {
