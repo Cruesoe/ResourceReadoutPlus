@@ -46,7 +46,7 @@ public static partial class ReadoutData
                 string key = Keys.Of(category);
                 int total = CategoryTotal(map, category);
                 bool shown = filtering ? CategoryMatches(category, 0) : total > 0 || (Settings.showZero && HasResources(category)) || LowKeys.Contains(key) || AnyLowInside(category, 0);
-                if (Hidden.Contains(key) || !shown)
+                if (Hidden.Contains(key) || !shown || PinnedAsFamily(category))
                 {
                     continue;
                 }
@@ -83,13 +83,31 @@ public static partial class ReadoutData
             }
             else if (child is ThingDef thing && thing.PlayerAcquirable)
             {
-                string key = Keys.Of(thing);
-                if (!Pinned.Contains(key) && Visible(thing, CountOf(thing)))
+                if (!PinnedDef(thing) && Visible(thing, CountOf(thing)))
                 {
-                    AddThing(map, thing, depth, list, key, draggable: true);
+                    AddThing(map, thing, depth, list, Keys.Of(thing), draggable: true);
                 }
             }
         }
+    }
+
+    // A pinned family's category shows only in the pinned section, unless it also holds categories or things moved into it.
+    private static bool PinnedAsFamily(ThingCategoryDef category)
+    {
+        if (!Pinned.Contains(FamilyKey(category)))
+        {
+            return false;
+        }
+
+        foreach (Def child in Children(category))
+        {
+            if (child is not ThingDef thing || !PinnedDef(thing))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private static bool AnyLowInside(ThingCategoryDef category, int depth)
