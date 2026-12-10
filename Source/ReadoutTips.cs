@@ -20,7 +20,12 @@ public static class ReadoutTips
                 break;
             case RowKind.Family:
                 Line("RRP_TipFamily".Translate(row.members?.Count ?? 0));
-                Line("RRP_TipTotal".Translate(row.countText));
+                Line("RRP_TipTotal".Translate(row.debt > 0 ? ReadoutData.Format(row.count) : row.countText));
+                if (row.debt > 0)
+                {
+                    Line("RRP_TipBlueprintDebt".Translate(row.debt.ToStringCached()));
+                }
+
                 break;
             case RowKind.Group:
             case RowKind.Category:

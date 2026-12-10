@@ -271,6 +271,20 @@ public static partial class ReadoutData
         return total;
     }
 
+    private static int FamilyDebt(Map map, ThingCategoryDef family)
+    {
+        int debt = 0;
+        foreach (ThingDef def in Resources)
+        {
+            if (FamilyOf(def) == family && InTotal(Keys.Of(def)))
+            {
+                debt += BlueprintDebt.Of(map, def);
+            }
+        }
+
+        return debt;
+    }
+
     private static int GroupTotal(GroupInfo group)
     {
         int total = 0;
@@ -500,6 +514,7 @@ public static partial class ReadoutData
             category = family,
             members = unit.members,
             count = FamilyTotal(family),
+            debt = FamilyDebt(map, family),
             expandable = true,
             open = filtering || OpenFamilies.Contains(unit.key),
             low = UnitLow(unit),
@@ -660,6 +675,7 @@ public static partial class ReadoutData
             category = family,
             members = unit.members,
             count = FamilyTotal(family),
+            debt = FamilyDebt(map, family),
             expandable = true,
             open = OpenFamilies.Contains(unit.key),
             low = UnitLow(unit),
