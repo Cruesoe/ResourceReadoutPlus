@@ -23,6 +23,9 @@ public sealed class Row
     public List<ThingDef>? members;
 
     public int count;
+
+    // Still needed by blueprints and frames (Blueprint Material Debt); the shown count is count minus this.
+    public int debt;
     public string countText = "";
     public float countWidth = -1f;
     public int minimum = -1;

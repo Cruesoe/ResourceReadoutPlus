@@ -69,6 +69,7 @@
   <RRP_TipInStorage>In storage: {0}</RRP_TipInStorage>
   <RRP_TipOnMap>On the map: {0} (counting everything, not just storage)</RRP_TipOnMap>
   <RRP_TipOutsideStorage>Outside storage: {0}</RRP_TipOutsideStorage>
+  <RRP_TipBlueprintDebt>Needed for blueprints: {0}</RRP_TipBlueprintDebt>
   <RRP_TipValue>Value: {0}</RRP_TipValue>
   <RRP_TipChange>Change over the last {1} hours: {0}</RRP_TipChange>
   <RRP_TipFamily>{0} kinds combined.</RRP_TipFamily>

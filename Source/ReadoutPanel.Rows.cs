@@ -189,6 +189,6 @@ public static partial class ReadoutPanel
         }
 
         countLeft = countRight - row.countWidth;
-        Look.Line(new Rect(countLeft, rect.y, row.countWidth, rect.height), row.countText, row.low ? LowColor : Look.TextBright, GameFont.Small, TextAnchor.MiddleRight);
+        Look.Line(new Rect(countLeft, rect.y, row.countWidth, rect.height), row.countText, row.low ? LowColor : row.debt > 0 && row.count <= row.debt ? Look.HighlightYellow : Look.TextBright, GameFont.Small, TextAnchor.MiddleRight);
     }
 }

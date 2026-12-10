@@ -28,6 +28,8 @@ No more columns of unlabeled icons: resources are sorted into groups you recogni
 [/list]
 
 [h2]Compatibility[/h2]
+Works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3023764871]Blueprint Material Debt (Continued)[/url]: each resource shows what's left after your blueprints and unfinished buildings are built, turns yellow when that's nothing, follows that mod's on/off button, and its tooltip lists the amount still needed.
+
 Safe to add to an existing save. Removing it leaves harmless one-time errors about its saved trend history and new-resource records when the save next loads. Other mods that change the resource list, such as Dubs Mint Menus' pinned resources, are replaced by this mod's own panel.
 
 [h2]Credits[/h2]

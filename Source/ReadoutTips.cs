@@ -63,6 +63,11 @@ public static class ReadoutTips
             }
         }
 
+        if (row.debt > 0)
+        {
+            Line("RRP_TipBlueprintDebt".Translate(row.debt.ToStringCached()));
+        }
+
         if (row.count > 0)
         {
             Line("RRP_TipValue".Translate((row.count * def.BaseMarketValue).ToStringMoney()));

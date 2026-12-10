@@ -26,6 +26,7 @@ public static partial class ReadoutData
     private static int builtHour = -1;
     private static int builtMarks = -1;
     private static string builtSearch = "";
+    private static bool builtDebt;
     private static float builtAt = -1f;
     private const float CountRebuildDelay = 0.5f;
 
@@ -67,7 +68,7 @@ public static partial class ReadoutData
     {
         int hour = Find.TickManager.TicksGame / GenDate.TicksPerHour;
         bool same = map == builtMap && builtSettings == Settings.version && builtTrends == ResourceTrends.Version && builtHour == hour && builtSearch == search
-            && builtMarks == ResourceDiscoveries.Version;
+            && builtMarks == ResourceDiscoveries.Version && builtDebt == BlueprintDebt.Enabled;
         if (same && builtStamp == ReadoutCounts.Stamp)
         {
             return;
@@ -88,6 +89,7 @@ public static partial class ReadoutData
         builtHour = hour;
         builtSearch = search;
         builtMarks = ResourceDiscoveries.Version;
+        builtDebt = BlueprintDebt.Enabled;
         Build(map);
         Version++;
     }
@@ -532,6 +534,7 @@ public static partial class ReadoutData
             depth = depth,
             def = def,
             count = CountOf(def),
+            debt = BlueprintDebt.Of(map, def),
             low = LowKeys.Contains(key),
             draggable = draggable,
             list = list,
@@ -561,7 +564,7 @@ public static partial class ReadoutData
 
     private static void Finish(Row row)
     {
-        row.countText = Format(row.count);
+        row.countText = Format(row.count - row.debt);
         row.minimum = Settings.minimums.TryGetValue(row.key, out int minimum) ? minimum : -1;
         row.near = NearKeys.Contains(row.key);
         if (filtering || sorting)

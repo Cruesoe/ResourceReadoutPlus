@@ -13,6 +13,7 @@ Replaces the resource list at the top left of the map with a panel in the look o
 - Small arrows showing what has gone up or down over the last day, a chart of the last few days in each row's tooltip and an estimate of when falling resources run out.
 - A filter that shows only trending, falling, low-stock or new resources, switched from the title bar or a hotkey, and an option to sort rows by how much they changed.
 - Marks on resources stored for the first time, or back in stock after running out, that clear themselves after a while or when clicked.
+- With Blueprint Material Debt (Continued), counts that subtract what blueprints and unfinished buildings still need, yellow when nothing is left over.
 
 ## Discord
 
