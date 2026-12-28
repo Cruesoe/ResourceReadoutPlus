@@ -101,8 +101,8 @@
   <RRP_ReturnToPlace>Return to its usual place</RRP_ReturnToPlace>
   <RRP_Hide>Hide</RRP_Hide>
   <RRP_HideGroup>Hide group</RRP_HideGroup>
-  <RRP_Rename>Rename...</RRP_Rename>
-  <RRP_RenameGroup>Rename group</RRP_RenameGroup>
+  <RRP_Rename>Name and icon...</RRP_Rename>
+  <RRP_RenameGroup>Group name and icon</RRP_RenameGroup>
   <RRP_DeleteGroup>Delete group</RRP_DeleteGroup>
   <RRP_DeleteGroupConfirm>Delete the group {0}? Everything in it goes back to its usual group.</RRP_DeleteGroupConfirm>
   <RRP_NewGroup>New group...</RRP_NewGroup>
@@ -148,7 +148,7 @@
   <RRP_KindThing>resource</RRP_KindThing>
   <RRP_NewGroupTip>Makes a new group at the top level.</RRP_NewGroupTip>
   <RRP_NewSubgroupTip>Makes a new group inside the selected group.</RRP_NewSubgroupTip>
-  <RRP_RenameTip>Renames the selected group. Clearing the name of a built-in group restores its usual name.</RRP_RenameTip>
+  <RRP_RenameTip>Changes the selected group's name or icon.</RRP_RenameTip>
   <RRP_MoveGroupInto>Move into...</RRP_MoveGroupInto>
   <RRP_MoveGroupIntoTip>Moves the selected group inside another group.</RRP_MoveGroupIntoTip>
   <RRP_PromoteGroupTip>Moves the selected group out of the group it's in, placing it just below that group.</RRP_PromoteGroupTip>
@@ -235,8 +235,8 @@
   <RRP_ClearMinimumsTip>Removes every minimum stock you set.</RRP_ClearMinimumsTip>
   <RRP_ClearMinimumsConfirm>Remove every minimum stock?</RRP_ClearMinimumsConfirm>
   <RRP_ResetOrderTip>Puts every row of this list back in its usual order and place.</RRP_ResetOrderTip>
-  <RRP_ResetGroups>Remove your groups and names</RRP_ResetGroups>
-  <RRP_ResetGroupsTip>Deletes the groups you made and puts the built-in groups back in their usual places, with their usual names.</RRP_ResetGroupsTip>
+  <RRP_ResetGroups>Remove your groups, names and icons</RRP_ResetGroups>
+  <RRP_ResetGroupsTip>Deletes the groups you made and puts the built-in groups back in their usual places, with their usual names and icons.</RRP_ResetGroupsTip>
   <RRP_ResetGroupsConfirm>Delete every group you made and put the built-in groups back as they were?</RRP_ResetGroupsConfirm>
   <RRP_ShowAllHiddenCount>Show all hidden ({0})</RRP_ShowAllHiddenCount>
   <RRP_ShowAllHiddenTip>Shows every row you hid.</RRP_ShowAllHiddenTip>

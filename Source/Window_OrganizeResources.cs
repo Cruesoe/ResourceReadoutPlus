@@ -177,19 +177,19 @@ public class Window_OrganizeResources : Window
         float x = rect.x;
         if (Tool(ref x, rect, NewTex, "RRP_NewGroup", true))
         {
-            Look.OpenPopup(new GroupNamePopup(Translations.Of("RRP_NewGroupTitle"), "", label => selected = ReadoutGroups.NewGroup(label)));
+            Look.OpenPopup(new GroupNamePopup(Translations.Of("RRP_NewGroupTitle"), "", ReadoutGroups.CustomIcon, (label, icon) => selected = ReadoutGroups.NewGroup(label, icon)));
         }
 
         if (Tool(ref x, rect, SubTex, "RRP_NewSubgroup", group != null))
         {
             string parent = group!.key;
-            Look.OpenPopup(new GroupNamePopup("RRP_NewSubgroupTitle".Translate(group.label), "", label => selected = ReadoutGroups.NewGroup(label, parent)));
+            Look.OpenPopup(new GroupNamePopup("RRP_NewSubgroupTitle".Translate(group.label), "", ReadoutGroups.CustomIcon, (label, icon) => selected = ReadoutGroups.NewGroup(label, icon, parent)));
         }
 
         if (Tool(ref x, rect, RenameTex, "RRP_Rename", group != null))
         {
             string key = group!.key;
-            Look.OpenPopup(new GroupNamePopup(Translations.Of("RRP_RenameGroup"), group.label, label => ReadoutGroups.Rename(key, label)));
+            Look.OpenPopup(new GroupNamePopup(Translations.Of("RRP_RenameGroup"), group.label, group.iconName, (label, icon) => ReadoutGroups.Edit(key, label, icon)));
         }
 
         if (Tool(ref x, rect, MoveTex, "RRP_MoveGroupInto", group != null))
@@ -344,7 +344,7 @@ public class Window_OrganizeResources : Window
                 {
                     Row target = RowOf(unit);
                     ReadoutMenu.OpenGroupPicker(Translations.Of("RRP_MoveToGroup"), unit.def != null ? ReadoutGroups.GroupOf(unit.def) : "", null,
-                        key => ReadoutMenu.MoveToGroup(target, key), label => ReadoutMenu.MoveToGroup(target, ReadoutGroups.NewGroup(label)));
+                        key => ReadoutMenu.MoveToGroup(target, key), (label, icon) => ReadoutMenu.MoveToGroup(target, ReadoutGroups.NewGroup(label, icon)));
                 }
             }
         }

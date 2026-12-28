@@ -16,6 +16,7 @@ public static class ReadoutGroups
     // Mods' categories and things claimed by name: any ammo category, and waste, trash and garbage.
     private static readonly string[] WasteWords = { "Waste", "Trash", "Garbage" };
     private const string CustomPrefix = "Custom";
+    public const string CustomIcon = "folder";
     private const int MaxDepth = 64;
 
     // Built-in groups in their usual order: key, icon, usual parent, categories claimed, things claimed by defName.
@@ -44,6 +45,15 @@ public static class ReadoutGroups
         ("BodyParts", "heartbeat", "Items", new[] { "BodyParts" }, new string[0]),
         (Waste, "trash", null, new string[0], new[] { "Wastepack" }),
         (Other, "squares-four", null, new string[0], new string[0]),
+    };
+
+    // Icons a group can be given; the mod's other icons are button symbols.
+    public static readonly string[] IconChoices =
+    {
+        CustomIcon, "star", "carrot", "bone", "plant", "egg", "paw-print", "bowl-food",
+        "first-aid-kit", "pill", "beer-stein", "flask", "syringe", "test-tube", "heartbeat", "t-shirt",
+        "cube", "leaf", "wrench", "gear-six", "crosshair", "bomb", "package", "trash",
+        "squares-four", "stack", "tree-structure", "sparkle", "push-pin", "warning", "chart-line-up", "hash",
     };
 
     // Session lifetime: defs and categories never change while the game runs.
@@ -246,17 +256,20 @@ public static class ReadoutGroups
         }
     }
 
-    public static string NewGroup(string label, string? parent = null)
+    public static string NewGroup(string label, string icon, string? parent = null)
     {
         string key = CustomPrefix + Settings.nextGroupId++;
+        SetIcon(key, icon);
         Settings.customGroups.Add(new CustomGroup { key = key, label = label, parent = parent ?? "" });
         Settings.Changed();
         return key;
     }
 
-    public static void Rename(string key, string label)
+    // A built-in group given its usual name or icon goes back to following the mod's own.
+    public static void Edit(string key, string label, string icon)
     {
         label = label.Trim();
+        SetIcon(key, icon);
         CustomGroup? custom = Settings.customGroups.Find(g => g.key == key);
         if (custom != null)
         {
@@ -265,7 +278,7 @@ public static class ReadoutGroups
                 custom.label = label;
             }
         }
-        else if (label.Length == 0)
+        else if (label.Length == 0 || label == UsualLabel(key))
         {
             Settings.groupLabels.Remove(key);
         }
@@ -275,6 +288,18 @@ public static class ReadoutGroups
         }
 
         Settings.Changed();
+    }
+
+    private static void SetIcon(string key, string icon)
+    {
+        if (icon == UsualIcon(key))
+        {
+            Settings.groupIcons.Remove(key);
+        }
+        else
+        {
+            Settings.groupIcons[key] = icon;
+        }
     }
 
     // Moves a group under another (null for the top level); false when that would put it inside itself.
@@ -316,6 +341,7 @@ public static class ReadoutGroups
         }
 
         Settings.customGroups.RemoveAll(g => g.key == key);
+        Settings.groupIcons.Remove(key);
         List<string> moved = new List<string>();
         foreach (KeyValuePair<string, string> entry in Settings.groupOf)
         {
@@ -337,6 +363,21 @@ public static class ReadoutGroups
         Settings.countAll.Remove(rowKey);
         Settings.minimums.Remove(rowKey);
         Settings.Changed();
+    }
+
+    private static string UsualLabel(string key) => ("RRP_Group_" + key).Translate().ToString();
+
+    private static string UsualIcon(string key)
+    {
+        foreach ((string builtinKey, string icon, _, _, _) in Builtin)
+        {
+            if (builtinKey == key)
+            {
+                return icon;
+            }
+        }
+
+        return CustomIcon;
     }
 
     private static string? UsualParent(string key)
@@ -367,7 +408,7 @@ public static class ReadoutGroups
         Dictionary<GroupInfo, string?> wanted = new Dictionary<GroupInfo, string?>();
         foreach ((string key, string icon, string? parent, _, _) in Builtin)
         {
-            string label = Settings.groupLabels.TryGetValue(key, out string? renamed) ? renamed : ("RRP_Group_" + key).Translate().ToString();
+            string label = Settings.groupLabels.TryGetValue(key, out string? renamed) ? renamed : UsualLabel(key);
             GroupInfo group = Add(key, label, icon, custom: false);
             natural.Add(group);
             wanted[group] = Settings.groupParents.TryGetValue(key, out string? moved) ? (moved.Length == 0 ? null : moved) : parent;
@@ -377,7 +418,7 @@ public static class ReadoutGroups
         {
             if (!custom.key.NullOrEmpty() && !ByKey.ContainsKey(custom.key))
             {
-                GroupInfo group = Add(custom.key, custom.label, "folder", custom: true);
+                GroupInfo group = Add(custom.key, custom.label, CustomIcon, custom: true);
                 natural.Add(group);
                 wanted[group] = custom.parent.NullOrEmpty() ? null : custom.parent;
             }
@@ -449,14 +490,17 @@ public static class ReadoutGroups
         }
     }
 
-    private static GroupInfo Add(string key, string label, string icon, bool custom)
+    private static GroupInfo Add(string key, string label, string usualIcon, bool custom)
     {
         if (!Cache.TryGetValue(key, out GroupInfo? group))
         {
-            group = new GroupInfo { key = key, rowKey = Keys.OfGroup(key), icon = Icons.Get(icon), childList = Keys.GroupsOf(key) };
+            group = new GroupInfo { key = key, rowKey = Keys.OfGroup(key), childList = Keys.GroupsOf(key) };
             Cache[key] = group;
         }
 
+        // A saved icon that is no longer offered shows as the usual one.
+        group.iconName = Settings.groupIcons.TryGetValue(key, out string? chosen) && System.Array.IndexOf(IconChoices, chosen) >= 0 ? chosen : usualIcon;
+        group.icon = Icons.Get(group.iconName);
         group.label = label;
         group.custom = custom;
         group.parent = null;

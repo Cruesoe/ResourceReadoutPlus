@@ -71,7 +71,7 @@ public static class SettingsActions
         Settings.Changed();
     }
 
-    public static bool HasGroups => Settings.customGroups.Count > 0 || Settings.groupLabels.Count > 0 || Settings.groupParents.Count > 0;
+    public static bool HasGroups => Settings.customGroups.Count > 0 || Settings.groupLabels.Count > 0 || Settings.groupIcons.Count > 0 || Settings.groupParents.Count > 0;
 
     public static void ResetGroups()
     {
@@ -81,6 +81,7 @@ public static class SettingsActions
         }
 
         Settings.groupLabels.Clear();
+        Settings.groupIcons.Clear();
         Settings.groupParents.Clear();
         Settings.Changed();
     }

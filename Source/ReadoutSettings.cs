@@ -72,6 +72,9 @@ public class ReadoutSettings : ModSettings
     public List<CustomGroup> customGroups = new List<CustomGroup>();
     public Dictionary<string, string> groupLabels = new Dictionary<string, string>();
 
+    // Icon names the player chose, by group key, for built-in and custom groups.
+    public Dictionary<string, string> groupIcons = new Dictionary<string, string>();
+
     // Built-in groups moved under another group (or to the top level, as ""), by group key.
     public Dictionary<string, string> groupParents = new Dictionary<string, string>();
     public int nextGroupId = 1;
@@ -165,6 +168,7 @@ public class ReadoutSettings : ModSettings
         Scribe_Collections.Look(ref groupOrder, "groupOrder", LookMode.Value);
         Scribe_Collections.Look(ref customGroups, "customGroups", LookMode.Deep);
         Scribe_Collections.Look(ref groupLabels, "groupLabels", LookMode.Value, LookMode.Value);
+        Scribe_Collections.Look(ref groupIcons, "groupIcons", LookMode.Value, LookMode.Value);
         Scribe_Collections.Look(ref groupParents, "groupParents", LookMode.Value, LookMode.Value);
         Scribe_Values.Look(ref nextGroupId, "nextGroupId", 1);
         Scribe_Collections.Look(ref hidden, "hidden", LookMode.Value);
@@ -186,6 +190,7 @@ public class ReadoutSettings : ModSettings
         groupOrder ??= new List<string>();
         customGroups ??= new List<CustomGroup>();
         groupLabels ??= new Dictionary<string, string>();
+        groupIcons ??= new Dictionary<string, string>();
         groupParents ??= new Dictionary<string, string>();
         hidden ??= new List<string>();
         countAll ??= new List<string>();

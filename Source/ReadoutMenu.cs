@@ -137,8 +137,8 @@ public static class ReadoutMenu
     {
         string group = Keys.GroupOf(row.key) ?? "";
         GroupInfo? info = ReadoutGroups.Find(group);
-        section.items.Add(Item("RRP_Rename", RenameTex, () => Look.OpenPopup(new GroupNamePopup("RRP_RenameGroup".Translate(), info?.label ?? row.label, label => ReadoutGroups.Rename(group, label)))));
-        section.items.Add(Item("RRP_NewSubgroup", NewTex, () => Look.OpenPopup(new GroupNamePopup("RRP_NewSubgroupTitle".Translate(info?.label ?? row.label), "", label => ReadoutGroups.NewGroup(label, group)))));
+        section.items.Add(Item("RRP_Rename", RenameTex, () => Look.OpenPopup(new GroupNamePopup("RRP_RenameGroup".Translate(), info?.label ?? row.label, info?.iconName ?? ReadoutGroups.CustomIcon, (label, icon) => ReadoutGroups.Edit(group, label, icon)))));
+        section.items.Add(Item("RRP_NewSubgroup", NewTex, () => Look.OpenPopup(new GroupNamePopup("RRP_NewSubgroupTitle".Translate(info?.label ?? row.label), "", ReadoutGroups.CustomIcon, (label, icon) => ReadoutGroups.NewGroup(label, icon, group)))));
         if (info?.parent?.parent != null)
         {
             section.items.Add(Item("RRP_PromoteGroup", PromoteTex, () => ReadoutPanel.Promote(info)));
@@ -212,7 +212,7 @@ public static class ReadoutMenu
 
         if (Settings.mode == ReadoutMode.Grouped)
         {
-            section.items.Add(Item("RRP_NewGroup", NewTex, () => Look.OpenPopup(new GroupNamePopup("RRP_NewGroupTitle".Translate(), "", label => ReadoutGroups.NewGroup(label)))));
+            section.items.Add(Item("RRP_NewGroup", NewTex, () => Look.OpenPopup(new GroupNamePopup("RRP_NewGroupTitle".Translate(), "", ReadoutGroups.CustomIcon, (label, icon) => ReadoutGroups.NewGroup(label, icon)))));
         }
 
         if (AnyMarks())
@@ -266,11 +266,11 @@ public static class ReadoutMenu
     private static void OpenGroupPicker(Row row)
     {
         string current = row.def != null ? ReadoutGroups.GroupOf(row.def) : "";
-        OpenGroupPicker("RRP_MoveToGroup".Translate(), current, null, key => MoveToGroup(row, key), label => MoveToGroup(row, ReadoutGroups.NewGroup(label)));
+        OpenGroupPicker("RRP_MoveToGroup".Translate(), current, null, key => MoveToGroup(row, key), (label, icon) => MoveToGroup(row, ReadoutGroups.NewGroup(label, icon)));
     }
 
     // A menu of every group, indented by nesting; groups inside "except" are left out.
-    public static void OpenGroupPicker(string title, string current, string? except, System.Action<string> pick, System.Action<string>? makeNew)
+    public static void OpenGroupPicker(string title, string current, string? except, System.Action<string> pick, System.Action<string, string>? makeNew)
     {
         Look.OpenMenu(title, GroupTex, () =>
         {
@@ -294,7 +294,7 @@ public static class ReadoutMenu
 
             if (makeNew != null)
             {
-                section.items.Add(Item("RRP_NewGroup", NewTex, () => Look.OpenPopup(new GroupNamePopup("RRP_NewGroupTitle".Translate(), "", makeNew))));
+                section.items.Add(Item("RRP_NewGroup", NewTex, () => Look.OpenPopup(new GroupNamePopup("RRP_NewGroupTitle".Translate(), "", ReadoutGroups.CustomIcon, makeNew))));
             }
 
             return new List<MenuSection> { section };
