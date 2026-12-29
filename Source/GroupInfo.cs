@@ -8,6 +8,7 @@ public sealed class GroupInfo
     public string key = "";
     public string rowKey = "";
     public string label = "";
+    public string iconName = "";
     public Texture? icon;
     public bool custom;
 
