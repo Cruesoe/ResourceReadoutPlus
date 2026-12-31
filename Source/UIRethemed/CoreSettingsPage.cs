@@ -118,6 +118,29 @@ public static class CoreSettingsPage
         Tick(listing, "RRP_ShowZero", ref Settings.showZero);
     }
 
+    private static void TrendShows(Listing_Standard listing)
+    {
+        Rect line = listing.GetRect(30f);
+        string name = Translations.Of("RRP_TrendShows");
+        string? needs = SettingsActions.TrendShowsNeeds;
+        if (needs == null)
+        {
+            cards!.Dropdown(line, name, SettingsActions.TrendShows, TrendsTex, Translations.Tip("RRP_TrendShows"), TrendChoices);
+        }
+        else
+        {
+            Theme.Label(SettingsCards.NameOf(line), name, TextAnchor.MiddleLeft, Theme.TextDim);
+            CoreWidgets.Button(SettingsCards.ControlOf(line), SettingsActions.TrendShows, TrendsTex, enabled: false, tip: Translations.Of(needs), tipTitle: name);
+        }
+
+        listing.Gap(4f);
+    }
+
+    private static List<ChoiceSection> TrendChoices()
+    {
+        return CoreSkin.Choices(SettingsActions.TrendChoices());
+    }
+
     private static List<ChoiceSection> ModeChoices()
     {
         return CoreSkin.Choices(SettingsActions.ModeChoices());
@@ -136,6 +159,7 @@ public static class CoreSettingsPage
     private static void Trends(Listing_Standard listing)
     {
         Tick(listing, "RRP_Trends", ref Settings.trends);
+        TrendShows(listing);
         cards!.Slider(listing, Translations.Of("RRP_TrendHours"), Translations.Of("RRP_TrendHoursTip"), Settings.trendHours, ReadoutSettings.MinTrendHours, ReadoutSettings.MaxTrendHours, 6f,
             value => Translations.Of("RRP_Hours", Mathf.RoundToInt(value)), ReadoutSettings.UsualTrendHours, value =>
             {

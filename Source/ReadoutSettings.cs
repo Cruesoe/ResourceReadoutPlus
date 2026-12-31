@@ -42,6 +42,7 @@ public class ReadoutSettings : ModSettings
 
     public bool trends = true;
     public int trendHours = UsualTrendHours;
+    public bool priceTrends;
     public bool lowStockAlert = true;
     public bool hoverChart = true;
     public int chartDays = UsualChartDays;
@@ -146,6 +147,7 @@ public class ReadoutSettings : ModSettings
         Scribe_Values.Look(ref countCarried, "countCarried", false);
         Scribe_Values.Look(ref trends, "trends", true);
         Scribe_Values.Look(ref trendHours, "trendHours", UsualTrendHours);
+        Scribe_Values.Look(ref priceTrends, "priceTrends", false);
         Scribe_Values.Look(ref lowStockAlert, "lowStockAlert", true);
         Scribe_Values.Look(ref hoverChart, "hoverChart", true);
         Scribe_Values.Look(ref chartDays, "chartDays", UsualChartDays);
@@ -205,6 +207,9 @@ public class ReadoutSettings : ModSettings
 
     // The filter is applied: switched on with at least one kind chosen.
     public bool Filtering => filtering && filters != ShowFilter.None;
+
+    // Trends follow the price of one item instead of the amount.
+    public bool FollowPrices => priceTrends && MarketPrices.Active;
 
     // Rows are sorted by how much they changed (needs trends).
     public bool Sorting => sortByChange && trends;

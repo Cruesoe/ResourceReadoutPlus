@@ -5,10 +5,11 @@ using Verse;
 
 namespace ResourceReadoutPlus;
 
-/// <summary>Hourly counts of every resource on each player home map, saved with the game.</summary>
+/// <summary>Hourly counts of every resource on each player home map, and prices with Vanilla Trading Expanded, saved with the game.</summary>
 public class ResourceTrends : GameComponent
 {
-    private const string Series = "count";
+    private const string Counts = "count";
+    private const string Prices = "price";
 
     private const int MostSamples = GenDate.HoursPerDay * 10;
 
@@ -38,9 +39,9 @@ public class ResourceTrends : GameComponent
         return map.uniqueID + "/" + def.defName;
     }
 
-    public TrendSeries? SeriesFor(Map map, ThingDef def)
+    public TrendSeries? SeriesFor(Map map, ThingDef def, bool prices)
     {
-        return RecordOf(Id(map, def))?.Series(Series);
+        return RecordOf(Id(map, def))?.Series(prices ? Prices : Counts);
     }
 
     private TrendRecord? RecordOf(string id)
@@ -57,11 +58,11 @@ public class ResourceTrends : GameComponent
     }
 
     // Change from the sample at the start of the window to now, and the ticks between them; false without enough history.
-    public bool Change(Map map, ThingDef def, int current, int window, out int change, out int elapsed)
+    public bool Change(Map map, ThingDef def, bool prices, int current, int window, out int change, out int elapsed)
     {
         change = 0;
         elapsed = 0;
-        TrendSeries? series = SeriesFor(map, def);
+        TrendSeries? series = SeriesFor(map, def, prices);
         if (series == null || series.Count == 0)
         {
             return false;
@@ -152,7 +153,7 @@ public class ResourceTrends : GameComponent
                 TrendRecord? record = RecordOf(id);
                 if (count > 0 || record != null)
                 {
-                    Add(record, id, now, count);
+                    Add(record, id, now, count, def);
                 }
             }
         }
@@ -172,7 +173,7 @@ public class ResourceTrends : GameComponent
         Version++;
     }
 
-    private void Add(TrendRecord? record, string id, int tick, int value)
+    private void Add(TrendRecord? record, string id, int tick, int count, ThingDef def)
     {
         if (record == null)
         {
@@ -180,10 +181,23 @@ public class ResourceTrends : GameComponent
             records.Add(record);
         }
 
-        TrendSeries? series = record.Series(Series);
+        Add(record, Counts, tick, count);
+        if (MarketPrices.Active)
+        {
+            Add(record, Prices, tick, MarketPrices.Of(def));
+        }
+        else
+        {
+            record.series.RemoveAll(series => series.name == Prices);
+        }
+    }
+
+    private static void Add(TrendRecord record, string name, int tick, int value)
+    {
+        TrendSeries? series = record.Series(name);
         if (series == null)
         {
-            series = new TrendSeries { name = Series };
+            series = new TrendSeries { name = name };
             record.series.Add(series);
         }
 

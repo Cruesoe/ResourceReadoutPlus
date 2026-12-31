@@ -31,6 +31,7 @@ public sealed class ResourceTipCard : ITipCard
     private readonly List<int> values = new List<int>();
     private readonly SortedDictionary<int, int> sums = new SortedDictionary<int, int>();
     private readonly List<Vector2> points = new List<Vector2>();
+    private bool prices;
     private int low;
     private int high;
     private string caption = "";
@@ -154,7 +155,7 @@ public sealed class ResourceTipCard : ITipCard
 
         Look.RoundedFill(plot, Look.Fade(Look.BGDark, alpha));
         Rect inside = plot.ContractedBy(5f);
-        if (row!.minimum >= low && row.minimum <= high)
+        if (!prices && row!.minimum >= low && row.minimum <= high)
         {
             float y = Mathf.Round(Y(inside, row.minimum));
             Look.Fill(new Rect(inside.x, y, inside.width, 1f), Look.Fade(Look.ModColor("Low"), 0.7f * alpha));
@@ -209,16 +210,18 @@ public sealed class ResourceTipCard : ITipCard
         ticks.Clear();
         values.Clear();
         sums.Clear();
+        prices = Settings.FollowPrices;
         int start = Find.TickManager.TicksGame - chartDays * GenDate.TicksPerDay;
         if (row!.kind == RowKind.Item && row.def != null)
         {
-            Add(trends.SeriesFor(map, row.def), start);
+            Add(trends.SeriesFor(map, row.def, prices), start);
         }
-        else if ((row.members ?? row.chartDefs) is List<ThingDef> defs)
+        // Prices of different things don't add up to a total.
+        else if (!prices && (row.members ?? row.chartDefs) is List<ThingDef> defs)
         {
             foreach (ThingDef def in defs)
             {
-                Add(trends.SeriesFor(map, def), start);
+                Add(trends.SeriesFor(map, def, false), start);
             }
         }
 
@@ -242,7 +245,9 @@ public sealed class ResourceTipCard : ITipCard
         }
 
         caption = "RRP_ChartCaption".Translate(chartDays);
-        range = "RRP_ChartRange".Translate(ReadoutData.Format(low), ReadoutData.Format(high));
+        range = prices
+            ? "RRP_ChartRange".Translate(MarketPrices.Format(low), MarketPrices.Format(high))
+            : "RRP_ChartRange".Translate(ReadoutData.Format(low), ReadoutData.Format(high));
         if (low == high)
         {
             low--;

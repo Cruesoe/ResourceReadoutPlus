@@ -12,19 +12,22 @@ public class ResourceHistoryPopup : Popup
     private readonly ThingDef def;
     private readonly string title;
     private readonly string label;
-    private readonly string empty;
+    private readonly string emptyCounts;
+    private readonly string emptyPrices;
 
-    // The series shown; window lifetime, looked up again when the map or the samples change.
+    // The series shown; window lifetime, looked up again when the map, the samples or what trends follow change.
     private TrendSeries? series;
     private Map? seriesMap;
     private int seriesFor = -1;
+    private bool seriesPrices;
 
     public ResourceHistoryPopup(ThingDef def)
     {
         this.def = def;
         title = "RRP_HistoryTitle".Translate(def.LabelCap);
         label = def.LabelCap;
-        empty = "RRP_HistoryEmpty".Translate();
+        emptyCounts = "RRP_HistoryEmpty".Translate();
+        emptyPrices = "RRP_HistoryEmptyPrices".Translate();
     }
 
     public override string Title => title;
@@ -40,13 +43,15 @@ public class ResourceHistoryPopup : Popup
     public override void Draw(Rect body)
     {
         Map? map = Find.CurrentMap;
-        if (map != seriesMap || seriesFor != ResourceTrends.Version)
+        bool prices = ReadoutMod.Settings.FollowPrices;
+        if (map != seriesMap || seriesFor != ResourceTrends.Version || seriesPrices != prices)
         {
             seriesMap = map;
             seriesFor = ResourceTrends.Version;
-            series = map == null ? null : ResourceTrends.Current?.SeriesFor(map, def);
+            seriesPrices = prices;
+            series = map == null ? null : ResourceTrends.Current?.SeriesFor(map, def, prices);
         }
 
-        Look.TrendChart(body, label, def.uiIcon, series?.ticks ?? None, series?.values ?? None, empty);
+        Look.TrendChart(body, label, def.uiIcon, series?.ticks ?? None, series?.values ?? None, prices ? emptyPrices : emptyCounts, prices);
     }
 }

@@ -35,6 +35,7 @@
   <RRP_SortByChange>Sort by change</RRP_SortByChange>
   <RRP_SortByChangeTip>Within each group, the resources that changed most over the trend period come first. Rows can't be dragged while this is on.</RRP_SortByChangeTip>
   <RRP_NeedsTrends>Needs Show trends, in the mod settings.</RRP_NeedsTrends>
+  <RRP_NeedsTradingExpanded>Needs Vanilla Trading Expanded, which makes prices change.</RRP_NeedsTradingExpanded>
   <RRP_NeedsNewMarks>Needs Mark new resources, in the mod settings.</RRP_NeedsNewMarks>
   <RRP_NeedsHoverChart>Needs Chart in tooltips, in the mod settings.</RRP_NeedsHoverChart>
   <RRP_MarkSeen>Mark as seen</RRP_MarkSeen>
@@ -72,6 +73,7 @@
   <RRP_TipBlueprintDebt>Needed for blueprints: {0}</RRP_TipBlueprintDebt>
   <RRP_TipValue>Value: {0}</RRP_TipValue>
   <RRP_TipChange>Change over the last {1} hours: {0}</RRP_TipChange>
+  <RRP_TipPriceChange>Price each: {2} ({0} over the last {1} hours)</RRP_TipPriceChange>
   <RRP_TipFamily>{0} kinds combined.</RRP_TipFamily>
   <RRP_TipTotal>Total: {0}</RRP_TipTotal>
   <RRP_TipMinimum>Minimum stock: {0}</RRP_TipMinimum>
@@ -166,6 +168,7 @@
   <RRP_MinimumClearTip>Removes the minimum stock from this row.</RRP_MinimumClearTip>
   <RRP_HistoryTitle>{0}: history</RRP_HistoryTitle>
   <RRP_HistoryEmpty>Counts are recorded every hour. Check back later.</RRP_HistoryEmpty>
+  <RRP_HistoryEmptyPrices>Prices are recorded every hour. Check back later.</RRP_HistoryEmptyPrices>
 
   <RRP_LowStockAlert>Low stock ({0})</RRP_LowStockAlert>
   <RRP_LowStockAlertDesc>These resources are below the minimum stock you set in the resource readout:</RRP_LowStockAlertDesc>
@@ -206,7 +209,13 @@
   <RRP_Trends>Show trends</RRP_Trends>
   <RRP_TrendsTip>Records every resource's count each hour, saved with the game, and marks rows that went up or down. Needed for the history window.</RRP_TrendsTip>
   <RRP_TrendHours>Trend period</RRP_TrendHours>
-  <RRP_TrendHoursTip>The arrows compare the count now with the count this long ago.</RRP_TrendHoursTip>
+  <RRP_TrendHoursTip>The arrows compare the count, or the price, now with this long ago.</RRP_TrendHoursTip>
+  <RRP_TrendShows>Trend shows</RRP_TrendShows>
+  <RRP_TrendShowsTip>What the arrows, tooltip charts, history, sorting by change and the trending and falling filters follow. Run-out estimates always use the amount.</RRP_TrendShowsTip>
+  <RRP_TrendShows_Amount>Amount</RRP_TrendShows_Amount>
+  <RRP_TrendShows_AmountTip>How many you have.</RRP_TrendShows_AmountTip>
+  <RRP_TrendShows_Price>Market value</RRP_TrendShows_Price>
+  <RRP_TrendShows_PriceTip>The price of one item, which Vanilla Trading Expanded moves up and down. Groups and combined look-alikes have no chart.</RRP_TrendShows_PriceTip>
   <RRP_Hours>{0} hours</RRP_Hours>
   <RRP_Days>{0} days</RRP_Days>
   <RRP_Percent>{0}%</RRP_Percent>
