@@ -150,7 +150,7 @@ public static class Look
 
     public static void CardTip(Rect rect, int id, string title, ITipCard card, string plainText) => S.CardTip(rect, id, title, card, plainText);
 
-    public static void TrendChart(Rect rect, string title, Texture? icon, IList<int> ticks, IList<int> values, string none) => S.TrendChart(rect, title, icon, ticks, values, none);
+    public static void TrendChart(Rect rect, string title, Texture? icon, IList<int> ticks, IList<int> values, string none, bool prices) => S.TrendChart(rect, title, icon, ticks, values, none, prices);
 
     public static void OpenMenu(string title, Texture? icon, Func<List<MenuSection>> sections) => S.OpenMenu(title, icon, sections);
 

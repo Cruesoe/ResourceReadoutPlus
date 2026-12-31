@@ -42,6 +42,34 @@ public static class SettingsActions
         return new List<MenuSection> { section };
     }
 
+    public static string TrendShows => Translations.Of(Settings.FollowPrices ? "RRP_TrendShows_Price" : "RRP_TrendShows_Amount");
+
+    // Null when the choice is available.
+    public static string? TrendShowsNeeds => !MarketPrices.Active ? "RRP_NeedsTradingExpanded" : Settings.trends ? null : "RRP_NeedsTrends";
+
+    public static List<MenuSection> TrendChoices()
+    {
+        MenuSection section = new MenuSection();
+        foreach (bool prices in new[] { false, true })
+        {
+            bool captured = prices;
+            string key = prices ? "RRP_TrendShows_Price" : "RRP_TrendShows_Amount";
+            section.items.Add(new MenuItem
+            {
+                label = Translations.Of(key),
+                tip = Translations.Tip(key),
+                on = Settings.FollowPrices == prices,
+                action = () =>
+                {
+                    Settings.priceTrends = captured;
+                    Settings.Changed();
+                },
+            });
+        }
+
+        return new List<MenuSection> { section };
+    }
+
     public static bool FilterAvailable(ShowFilter kind)
     {
         return kind == ShowFilter.Low || (kind == ShowFilter.New ? Settings.newMarks : Settings.trends);

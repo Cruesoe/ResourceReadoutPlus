@@ -8,6 +8,9 @@ public class ReadoutSettings : ModSettings
     public const float MinWidth = 150f;
     public const float MaxWidth = 340f;
     public const float UsualWidth = 210f;
+    public const float MaxFromEdge = 300f;
+    public const float UsualFromLeft = 2f;
+    public const float UsualFromTop = 7f;
     public const int MinTrendHours = 6;
     public const int MaxTrendHours = 120;
     public const int UsualTrendHours = 24;
@@ -30,6 +33,8 @@ public class ReadoutSettings : ModSettings
     public ReadoutMode mode = ReadoutMode.Grouped;
     public bool showNames = true;
     public float width = UsualWidth;
+    public float fromLeft = UsualFromLeft;
+    public float fromTop = UsualFromTop;
     public bool shortNumbers;
     public bool showZero;
     public bool folded;
@@ -42,6 +47,7 @@ public class ReadoutSettings : ModSettings
 
     public bool trends = true;
     public int trendHours = UsualTrendHours;
+    public bool priceTrends;
     public bool lowStockAlert = true;
     public bool hoverChart = true;
     public int chartDays = UsualChartDays;
@@ -136,6 +142,8 @@ public class ReadoutSettings : ModSettings
         Scribe_Values.Look(ref mode, "mode", ReadoutMode.Grouped);
         Scribe_Values.Look(ref showNames, "showNames", true);
         Scribe_Values.Look(ref width, "width", UsualWidth);
+        Scribe_Values.Look(ref fromLeft, "fromLeft", UsualFromLeft);
+        Scribe_Values.Look(ref fromTop, "fromTop", UsualFromTop);
         Scribe_Values.Look(ref shortNumbers, "shortNumbers", false);
         Scribe_Values.Look(ref showZero, "showZero", false);
         Scribe_Values.Look(ref folded, "folded", false);
@@ -146,6 +154,7 @@ public class ReadoutSettings : ModSettings
         Scribe_Values.Look(ref countCarried, "countCarried", false);
         Scribe_Values.Look(ref trends, "trends", true);
         Scribe_Values.Look(ref trendHours, "trendHours", UsualTrendHours);
+        Scribe_Values.Look(ref priceTrends, "priceTrends", false);
         Scribe_Values.Look(ref lowStockAlert, "lowStockAlert", true);
         Scribe_Values.Look(ref hoverChart, "hoverChart", true);
         Scribe_Values.Look(ref chartDays, "chartDays", UsualChartDays);
@@ -205,6 +214,9 @@ public class ReadoutSettings : ModSettings
 
     // The filter is applied: switched on with at least one kind chosen.
     public bool Filtering => filtering && filters != ShowFilter.None;
+
+    // Trends follow the price of one item instead of the amount.
+    public bool FollowPrices => priceTrends && MarketPrices.Active;
 
     // Rows are sorted by how much they changed (needs trends).
     public bool Sorting => sortByChange && trends;

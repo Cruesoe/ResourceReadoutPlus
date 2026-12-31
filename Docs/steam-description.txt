@@ -23,14 +23,18 @@ No more columns of unlabeled icons: resources are sorted into groups you recogni
 [*][b]Count all on the map:[/b] Count everything lying on the map rather than just what's in storage, for a row, category or group, optionally including what colonists carry.
 [*][b]Hide and search:[/b] Hide rows you don't care about, show zero counts, and filter the list with the search box.
 [*][b]Settings cog and opacity:[/b] A cog on the panel switches the list, changes what rows show and opens the settings, where a slider sets how solid the background is. The panel can also stay folded until you point at it, or drop its title bar so only the resources show.
+[*][b]Position:[/b] Nudge the panel away from the left or top edge of the screen with two sliders.
 [*][b]Fold away:[/b] Fold the whole panel to a slim strip when you want the map clear.
 [*][b]Colors:[/b] With UI Rethemed - Core, the low stock, rising, falling and new colors can be changed in its theme settings.
 [/list]
 
 [h2]Compatibility[/h2]
-Works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3023764871]Blueprint Material Debt (Continued)[/url]: each resource shows what's left after your blueprints and unfinished buildings are built, turns yellow when that's nothing, follows that mod's on/off button, and its tooltip lists the amount still needed.
-
-Safe to add to an existing save. Removing it leaves harmless one-time errors about its saved trend history and new-resource records when the save next loads. Other mods that change the resource list, such as Dubs Mint Menus' pinned resources, are replaced by this mod's own panel.
+[list]
+[*]With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2785616901]Vanilla Trading Expanded[/url], a setting makes trends follow market value instead of the amount: the arrows, tooltip charts, history, filter and sorting then show how each item's price has moved.
+[*]Works with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3023764871]Blueprint Material Debt (Continued)[/url]: each resource shows what's left after your blueprints and unfinished buildings are built, turns yellow when that's nothing, follows that mod's on/off button, and its tooltip lists the amount still needed.
+[*]Replaces what other mods add to the resource list, such as [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1446523594]Dubs Mint Menus[/url]' pinned resources, with this mod's own panel.
+[*]Safe to add to an existing save. Removing it leaves harmless one-time errors about its saved trend history and new-resource records when the save next loads.
+[/list]
 
 [h2]Credits[/h2]
 Thanks to [b]Lazy Friday Studio[/b] for UI Rethemed and permission to build on it.

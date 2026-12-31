@@ -42,8 +42,14 @@ public static partial class ReadoutData
 
         info.ticksLeft = -1;
         int count = CountOf(def);
-        if (Settings.trends && buildMap != null && ResourceTrends.Current is ResourceTrends trends
-            && trends.Change(buildMap, def, count, Settings.trendHours * GenDate.TicksPerHour, out int change, out int elapsed))
+        if (!Settings.trends || buildMap == null || ResourceTrends.Current is not ResourceTrends trends)
+        {
+            TrendMemo[def] = info;
+            return info;
+        }
+
+        int window = Settings.trendHours * GenDate.TicksPerHour;
+        if (trends.Change(buildMap, def, false, count, window, out int change, out int elapsed))
         {
             info.has = true;
             info.change = change;
@@ -54,6 +60,14 @@ public static partial class ReadoutData
             {
                 info.ticksLeft = (int)Math.Min(int.MaxValue, (long)count * elapsed / -change);
             }
+        }
+
+        if (Settings.FollowPrices)
+        {
+            int price = MarketPrices.Of(def);
+            info.has = trends.Change(buildMap, def, true, price, window, out int priceChange, out _);
+            info.change = priceChange;
+            info.trend = Significant(priceChange, price - priceChange) ? Math.Sign(priceChange) : 0;
         }
 
         TrendMemo[def] = info;
@@ -195,7 +209,8 @@ public static partial class ReadoutData
         int change = 0;
         foreach (ThingDef member in unit.members)
         {
-            change += TrendOf(member).change;
+            int moved = TrendOf(member).change;
+            change = Settings.FollowPrices ? Math.Max(change, Math.Abs(moved)) : change + moved;
         }
 
         return Math.Abs(change);

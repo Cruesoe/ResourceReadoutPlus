@@ -167,8 +167,17 @@ public sealed class CoreSkin : Skin
         HoverCard.ContentRegion(rect, id, title, tipCard, plainText);
     }
 
-    public override void TrendChart(Rect rect, string title, Texture? icon, IList<int> ticks, IList<int> values, string none)
+    protected override void ChartBack(Rect rect) => Rounded.Fill(rect, Theme.BGDark);
+
+    // Core's chart can only label whole numbers, so prices use this mod's own.
+    public override void TrendChart(Rect rect, string title, Texture? icon, IList<int> ticks, IList<int> values, string none, bool prices)
     {
+        if (prices)
+        {
+            base.TrendChart(rect, title, icon, ticks, values, none, prices);
+            return;
+        }
+
         TrendCard.Draw(rect, title, icon, Theme.HighlightBlue, Theme.TextBright, ticks, values, null, false, none);
     }
 

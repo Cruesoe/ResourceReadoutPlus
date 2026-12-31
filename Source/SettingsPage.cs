@@ -155,6 +155,22 @@ public static class SettingsPage
             Settings.Changed();
         }
 
+        float fromLeft = Slider(listing, "RRP_FromLeft", Settings.fromLeft, 0f, ReadoutSettings.MaxFromEdge, 1f,
+            Mathf.RoundToInt(Settings.fromLeft).ToStringCached(), ReadoutSettings.UsualFromLeft, Mathf.RoundToInt(ReadoutSettings.UsualFromLeft).ToStringCached(), null);
+        if (fromLeft != Settings.fromLeft)
+        {
+            Settings.fromLeft = fromLeft;
+            Settings.Changed();
+        }
+
+        float fromTop = Slider(listing, "RRP_FromTop", Settings.fromTop, 0f, ReadoutSettings.MaxFromEdge, 1f,
+            Mathf.RoundToInt(Settings.fromTop).ToStringCached(), ReadoutSettings.UsualFromTop, Mathf.RoundToInt(ReadoutSettings.UsualFromTop).ToStringCached(), null);
+        if (fromTop != Settings.fromTop)
+        {
+            Settings.fromTop = fromTop;
+            Settings.Changed();
+        }
+
         float opacity = Slider(listing, "RRP_Opacity", Settings.opacity, ReadoutSettings.MinOpacity, 1f, 0.05f,
             Percent(Settings.opacity * 100f), ReadoutSettings.DefaultOpacity, Percent(ReadoutSettings.DefaultOpacity * 100f), null);
         if (opacity != Settings.opacity)
@@ -216,6 +232,7 @@ public static class SettingsPage
     {
         Header(listing, TrendsTex, "RRP_SectionTrends");
         Tick(listing, "RRP_Trends", ref Settings.trends);
+        TrendShows(listing);
         int hours = IntSlider(listing, "RRP_TrendHours", Settings.trendHours, ReadoutSettings.MinTrendHours, ReadoutSettings.MaxTrendHours, 6,
             Translations.Of("RRP_Hours", Settings.trendHours), ReadoutSettings.UsualTrendHours, Translations.Of("RRP_Hours", ReadoutSettings.UsualTrendHours), null);
         if (hours != Settings.trendHours)
@@ -237,6 +254,25 @@ public static class SettingsPage
         TickIf(listing, "RRP_RunOutInTooltip", ref Settings.runOutTip, trends, "RRP_NeedsTrends");
         TickIf(listing, "RRP_RunOutRow", ref Settings.runOutRow, trends, "RRP_NeedsTrends");
         TickIf(listing, "RRP_SortByChange", ref Settings.sortByChange, trends, "RRP_NeedsTrends");
+    }
+
+    private static void TrendShows(Listing_Standard listing)
+    {
+        string? needs = SettingsActions.TrendShowsNeeds;
+        Rect line = listing.GetRect(ButtonHeight);
+        Rect name = new Rect(line.x, line.y, Mathf.Floor(line.width * 0.4f), line.height);
+        GUI.color = needs == null ? Color.white : Color.gray;
+        Text.Anchor = TextAnchor.MiddleLeft;
+        Widgets.Label(name, Translations.Of("RRP_TrendShows"));
+        Text.Anchor = TextAnchor.UpperLeft;
+        TooltipHandler.TipRegion(line, needs == null ? Translations.Tip("RRP_TrendShows") : Translations.Of(needs));
+        if (Widgets.ButtonText(new Rect(name.xMax, line.y, line.xMax - name.xMax, line.height), SettingsActions.TrendShows, active: needs == null) && needs == null)
+        {
+            Look.OpenMenu(Translations.Of("RRP_TrendShows"), TrendsTex, SettingsActions.TrendChoices);
+        }
+
+        GUI.color = Color.white;
+        listing.Gap(4f);
     }
 
     private static void NewResources(Listing_Standard listing)

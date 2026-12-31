@@ -63,6 +63,7 @@ public class Skin
     // The chart's value labels, rebuilt when its range changes.
     private int chartLow = int.MinValue;
     private int chartHigh = int.MinValue;
+    private bool chartPrices;
     private string chartLowText = "";
     private string chartHighText = "";
 
@@ -547,9 +548,11 @@ public class Skin
         Reset();
     }
 
-    public virtual void TrendChart(Rect rect, string title, Texture? icon, IList<int> ticks, IList<int> values, string none)
+    protected virtual void ChartBack(Rect rect) => Widgets.DrawMenuSection(rect);
+
+    public virtual void TrendChart(Rect rect, string title, Texture? icon, IList<int> ticks, IList<int> values, string none, bool prices)
     {
-        Widgets.DrawMenuSection(rect);
+        ChartBack(rect);
         if (ticks.Count < 2)
         {
             Empty(rect, none);
@@ -564,12 +567,13 @@ public class Skin
             high = Mathf.Max(high, values[i]);
         }
 
-        if (low != chartLow || high != chartHigh)
+        if (low != chartLow || high != chartHigh || prices != chartPrices)
         {
             chartLow = low;
             chartHigh = high;
-            chartLowText = ReadoutData.Format(low);
-            chartHighText = ReadoutData.Format(high);
+            chartPrices = prices;
+            chartLowText = prices ? MarketPrices.Format(low) : ReadoutData.Format(low);
+            chartHighText = prices ? MarketPrices.Format(high) : ReadoutData.Format(high);
         }
 
         Rect plot = new Rect(rect.x + 60f, rect.y + 10f, rect.width - 70f, rect.height - 20f);

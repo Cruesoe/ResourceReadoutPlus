@@ -80,7 +80,10 @@ public static class ReadoutTips
 
         if (row.hasChange)
         {
-            Line("RRP_TipChange".Translate(row.change.ToStringWithSign(), ReadoutMod.Settings.trendHours.ToStringCached()));
+            string hours = ReadoutMod.Settings.trendHours.ToStringCached();
+            Line(ReadoutMod.Settings.FollowPrices
+                ? "RRP_TipPriceChange".Translate(MarketPrices.FormatChange(row.change), hours, MarketPrices.Format(MarketPrices.Of(def)))
+                : "RRP_TipChange".Translate(row.change.ToStringWithSign(), hours));
         }
 
         if (ReadoutMod.Settings.runOutTip && row.ticksLeft >= 0)
