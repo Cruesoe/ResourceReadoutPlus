@@ -14,9 +14,8 @@ public static partial class ReadoutPanel
     private const string Part = "Resource Readout+";
     private const string SearchControl = "RRP_Search";
 
-    private const float Left = 2f;
-    private const float Top = 7f;
     private const float BottomRoom = 200f;
+    private const float LeastHeight = 120f;
     private const float NarrowWidth = 150f;
 
     // Title bar room: three 32 px tools, the fold button and the title icon with its margin.
@@ -168,10 +167,13 @@ public static partial class ReadoutPanel
         contentHeight = Mathf.Max(RowHeight, rows.Count * RowHeight);
         bool titled = Settings.showTitle;
         float openWidth = Settings.showNames ? Settings.width : NarrowWidth;
-        float most = UI.screenHeight - Top - BottomRoom;
+        float left = Settings.fromLeft;
+        // Kept high enough to leave the list some height on a small screen.
+        float top = Mathf.Min(Settings.fromTop, UI.screenHeight - BottomRoom - LeastHeight);
+        float most = UI.screenHeight - top - BottomRoom;
         float openHeight = (titled ? TitleHeight : 0f) + Gap * 2f + (searching ? SearchHeight + Gap : 0f) + contentHeight;
-        Rect openRect = new Rect(Left, Top, openWidth, Mathf.Min(openHeight, most));
-        Rect foldedRect = new Rect(Left, Top, Look.FoldedPanelWidth, FoldedHeight);
+        Rect openRect = new Rect(left, top, openWidth, Mathf.Min(openHeight, most));
+        Rect foldedRect = new Rect(left, top, Look.FoldedPanelWidth, FoldedHeight);
         bool wasFolded = Settings.autoFold ? HoverFolded(openRect, foldedRect) : Settings.folded;
         panelRect = wasFolded ? foldedRect : openRect;
         drawnRight = panelRect.xMax;

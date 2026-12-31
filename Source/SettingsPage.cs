@@ -155,6 +155,22 @@ public static class SettingsPage
             Settings.Changed();
         }
 
+        float fromLeft = Slider(listing, "RRP_FromLeft", Settings.fromLeft, 0f, ReadoutSettings.MaxFromEdge, 1f,
+            Mathf.RoundToInt(Settings.fromLeft).ToStringCached(), ReadoutSettings.UsualFromLeft, Mathf.RoundToInt(ReadoutSettings.UsualFromLeft).ToStringCached(), null);
+        if (fromLeft != Settings.fromLeft)
+        {
+            Settings.fromLeft = fromLeft;
+            Settings.Changed();
+        }
+
+        float fromTop = Slider(listing, "RRP_FromTop", Settings.fromTop, 0f, ReadoutSettings.MaxFromEdge, 1f,
+            Mathf.RoundToInt(Settings.fromTop).ToStringCached(), ReadoutSettings.UsualFromTop, Mathf.RoundToInt(ReadoutSettings.UsualFromTop).ToStringCached(), null);
+        if (fromTop != Settings.fromTop)
+        {
+            Settings.fromTop = fromTop;
+            Settings.Changed();
+        }
+
         float opacity = Slider(listing, "RRP_Opacity", Settings.opacity, ReadoutSettings.MinOpacity, 1f, 0.05f,
             Percent(Settings.opacity * 100f), ReadoutSettings.DefaultOpacity, Percent(ReadoutSettings.DefaultOpacity * 100f), null);
         if (opacity != Settings.opacity)

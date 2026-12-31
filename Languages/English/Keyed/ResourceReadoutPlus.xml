@@ -194,6 +194,10 @@
   <RRP_AutoFoldTip>Keeps the panel folded until you point at it, and folds it again shortly after the mouse leaves.</RRP_AutoFoldTip>
   <RRP_Width>Width with names</RRP_Width>
   <RRP_WidthTip>How wide the readout is when it shows names.</RRP_WidthTip>
+  <RRP_FromLeft>Distance from the left</RRP_FromLeft>
+  <RRP_FromLeftTip>How far the readout sits from the left edge of the screen, in pixels.</RRP_FromLeftTip>
+  <RRP_FromTop>Distance from the top</RRP_FromTop>
+  <RRP_FromTopTip>How far the readout sits from the top edge of the screen, in pixels.</RRP_FromTopTip>
   <RRP_Opacity>Background opacity</RRP_Opacity>
   <RRP_OpacityTip>How solid the readout's background is. Lower values let the map show through.</RRP_OpacityTip>
   <RRP_ShortNumbers>Short numbers</RRP_ShortNumbers>

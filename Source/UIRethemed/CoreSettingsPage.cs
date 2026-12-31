@@ -108,6 +108,18 @@ public static class CoreSettingsPage
                 Settings.width = value;
                 Settings.Changed();
             });
+        cards.Slider(listing, Translations.Of("RRP_FromLeft"), Translations.Of("RRP_FromLeftTip"), Settings.fromLeft, 0f, ReadoutSettings.MaxFromEdge, 1f,
+            value => Mathf.RoundToInt(value).ToStringCached(), ReadoutSettings.UsualFromLeft, value =>
+            {
+                Settings.fromLeft = value;
+                Settings.Changed();
+            });
+        cards.Slider(listing, Translations.Of("RRP_FromTop"), Translations.Of("RRP_FromTopTip"), Settings.fromTop, 0f, ReadoutSettings.MaxFromEdge, 1f,
+            value => Mathf.RoundToInt(value).ToStringCached(), ReadoutSettings.UsualFromTop, value =>
+            {
+                Settings.fromTop = value;
+                Settings.Changed();
+            });
         cards.Slider(listing, Translations.Of("RRP_Opacity"), Translations.Of("RRP_OpacityTip"), Settings.opacity, ReadoutSettings.MinOpacity, 1f, 0.05f,
             value => Translations.Of("RRP_Percent", Mathf.RoundToInt(value * 100f)), ReadoutSettings.DefaultOpacity, value =>
             {
